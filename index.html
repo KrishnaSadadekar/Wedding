@@ -1,27 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Wedding of Ananya & Raghav | Royal Invitation</title>
-  <meta name="description"
-    content="With the blessings of our elders and the love of our families, we joyfully invite you to celebrate our wedding festivities." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Alex+Brush&display=swap"
-    rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kismet Studios Demo | The Wedding of Ananya &amp; Raghav</title>
+  <meta name="description" content="With the blessings of our elders and the love of our families, we joyfully invite you to celebrate our wedding festivities." />
   <link rel="stylesheet" href="styles.css" />
 </head>
+<body class="splash-active">
 
-<body class="locked">
-
-  <!-- Background Audio (extracted from your reference video) -->
+  <!-- Background Music from Reference Video -->
   <audio id="bgMusic" src="assets/bg-music.mp4" loop preload="auto"></audio>
 
-  <!-- Floating Music Control & Quick Edit Button -->
-  <div class="floating-controls" id="floatingControls" aria-hidden="true">
+  <!-- Floating Music & Secret Owner Edit Controls -->
+  <div class="floating-controls" id="floatingControls">
     <button id="musicToggle" class="control-btn" title="Toggle Background Music" aria-label="Toggle Music">
       <svg class="icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M9 18V5l12-2v13"></path>
@@ -35,8 +27,7 @@
         <circle cx="18" cy="16" r="3"></circle>
       </svg>
     </button>
-    <button id="editToggle" class="control-btn hidden" title="Customize Names & Details (Owner Mode)"
-      aria-label="Customize Invitation">
+    <button id="editToggle" class="control-btn hidden" title="Customize Names &amp; Details (Owner Mode)" aria-label="Customize Invitation">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M12 20h9"></path>
         <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -44,558 +35,568 @@
     </button>
   </div>
 
-  <!-- Particle Canvas for Floating Golden Fireflies & Petals -->
-  <canvas id="particleCanvas"></canvas>
-
-  <!-- Mobile Frame Wrapper -->
-  <div class="invitation-viewport">
-    <div class="mobile-card" id="mobileCard">
-
-      <!-- ===================================================== -->
-      <!-- 1. ENVELOPE SPLASH OVERLAY ("Click to Open")          -->
-      <!-- ===================================================== -->
-      <div class="envelope-overlay" id="envelopeOverlay">
-        <div class="envelope-border-frame"></div>
-
-        <!-- Top Triangular Envelope Flap with Radha-Krishna Artwork -->
-        <div class="envelope-top-flap" id="envelopeTopFlap">
-          <div class="flap-inner">
-            <img src="assets/envelope_flap.png" alt="Radha Krishna Divine Blessings" class="flap-art" />
-            <div class="flap-vignette"></div>
-            <!-- Hanging Temple Bells -->
-            <div class="temple-bell bell-left"></div>
-            <div class="temple-bell bell-right"></div>
-          </div>
-          <svg class="flap-gold-edge" viewBox="0 0 400 290" preserveAspectRatio="none">
-            <path d="M 0,0 L 400,0 L 400,195 Q 395,212 378,220 L 218,282 Q 200,290 182,282 L 22,220 Q 5,212 0,195 Z"
-              fill="none" stroke="url(#goldGrad)" stroke-width="4" />
-            <path d="M 6,0 L 394,0 L 394,191 Q 390,206 374,214 L 216,275 Q 200,282 184,275 L 26,214 Q 10,206 6,191 Z"
-              fill="none" stroke="url(#goldGradLight)" stroke-width="1.2" stroke-opacity="0.7" />
-            <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f7e3a1" />
-                <stop offset="35%" stop-color="#d4a548" />
-                <stop offset="70%" stop-color="#fbe9ad" />
-                <stop offset="100%" stop-color="#9e7123" />
-              </linearGradient>
-              <linearGradient id="goldGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#fff4cc" />
-                <stop offset="50%" stop-color="#d8a84e" />
-                <stop offset="100%" stop-color="#fff4cc" />
-              </linearGradient>
-            </defs>
-          </svg>
+  <!-- =================================================================== -->
+  <!-- PAGE 1: ENVELOPE SPLASH SCREEN (1366 x 2414 Exact Canva Video Page) -->
+  <!-- =================================================================== -->
+  <div id="page1Splash" class="page1-splash">
+    <section class="canva-section splash-section" id="PBKt0YwGh8P6B6Sc">
+      <div class="desktop-fullbleed-bg" style="background-image: url('assets/video/59cbe2ea7e0f81cde8bc9c2d8444473d.jpg');"></div>
+      <div class="canva-stage" style="--sec-w:1366; --sec-h:2414; aspect-ratio: 1366 / 2414;">
+        <div class="canva-el canva-video-wrap" id="LBPhgVdMngQ0KVdZ" style="left:0%; top:0%; width:100%; height:100.59836%;">
+          <video
+            id="envelopeVideo"
+            class="canva-video"
+            src="assets/video/380d192c1d3a8ad632392fb3cf36f74d.mp4"
+            poster="assets/video/59cbe2ea7e0f81cde8bc9c2d8444473d.jpg"
+            autoplay
+            muted
+            playsinline
+          ></video>
         </div>
-
-        <!-- Golden Wax Seal with Peacock Feather & Tassels -->
-        <div class="wax-seal-wrapper" id="waxSealBtn" role="button" tabindex="0" aria-label="Open Wedding Invitation">
-          <div class="tassels">
-            <div class="tassel tassel-left">
-              <div class="tassel-cord"></div>
-              <div class="tassel-bead"></div>
-              <div class="tassel-fringe"></div>
-            </div>
-            <div class="tassel tassel-right">
-              <div class="tassel-cord"></div>
-              <div class="tassel-bead"></div>
-              <div class="tassel-fringe"></div>
-            </div>
-          </div>
-          <div class="wax-seal">
-            <div class="wax-seal-inner">
-              <!-- Embossed Golden Peacock Feather SVG -->
-              <svg viewBox="0 0 100 120" class="wax-feather-svg">
-                <defs>
-                  <linearGradient id="waxGold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#fff1b8" />
-                    <stop offset="45%" stop-color="#d9a441" />
-                    <stop offset="100%" stop-color="#8b5e14" />
-                  </linearGradient>
-                </defs>
-                <path d="M50 112 C50 85, 50 55, 52 15" stroke="url(#waxGold)" stroke-width="2.5" fill="none"
-                  stroke-linecap="round" />
-                <path d="M51 20 C34 22, 26 42, 37 56 C44 65, 58 65, 65 56 C76 42, 68 22, 51 20 Z" stroke="url(#waxGold)"
-                  stroke-width="2" fill="rgba(180,125,30,0.25)" />
-                <path d="M51 27 C40 29, 35 42, 42 51 C47 57, 56 57, 60 51 C67 42, 62 29, 51 27 Z" stroke="url(#waxGold)"
-                  stroke-width="1.6" fill="none" />
-                <ellipse cx="51" cy="42" rx="6" ry="8" fill="url(#waxGold)" />
-                <!-- Feather Barbs -->
-                <path d="M51 62 L30 50 M51 67 L27 57 M51 72 L28 65 M51 77 L31 73 M51 82 L35 80 M51 87 L39 86"
-                  stroke="url(#waxGold)" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M51 62 L72 50 M51 67 L75 57 M51 72 L74 65 M51 77 L71 73 M51 82 L67 80 M51 87 L63 86"
-                  stroke="url(#waxGold)" stroke-width="1.6" stroke-linecap="round" />
-                <path
-                  d="M35 30 L24 22 M32 38 L20 33 M32 45 L21 43 M67 30 L78 22 M70 38 L82 33 M70 45 L81 43 M51 20 L51 10 M44 22 L39 12 M58 22 L63 12"
-                  stroke="url(#waxGold)" stroke-width="1.5" stroke-linecap="round" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Envelope Body with Names & Click to Open -->
-        <div class="envelope-bottom-body" id="envelopeBottomBody">
-          <p class="env-subtitle">THE WEDDING OF</p>
-          <h1 class="env-couple-names">
-            <span data-field="envBride">Ananya</span>
-            <span class="amp">&amp;</span>
-            <span data-field="envGroom">Raghav</span>
-          </h1>
-
-          <!-- Lotus Divider -->
-          <div class="lotus-divider">
-            <span class="div-line"></span>
-            <svg class="lotus-svg" viewBox="0 0 64 36">
-              <path d="M32 4 C27 14, 25 22, 32 30 C39 22, 37 14, 32 4 Z" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <path d="M32 30 C23 26, 17 18, 19 9 C24 14, 27 21, 32 30 Z" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <path d="M32 30 C41 26, 47 18, 45 9 C40 14, 37 21, 32 30 Z" fill="none" stroke="currentColor"
-                stroke-width="1.6" />
-              <path d="M32 30 C19 29, 10 23, 9 15 C16 18, 23 24, 32 30 Z" fill="none" stroke="currentColor"
-                stroke-width="1.5" />
-              <path d="M32 30 C45 29, 54 23, 55 15 C48 18, 41 24, 32 30 Z" fill="none" stroke="currentColor"
-                stroke-width="1.5" />
-            </svg>
-            <span class="div-line"></span>
-          </div>
-
-          <button class="click-to-open-btn" id="openInviteBtn">
-            <span class="btn-corner tl"></span>
-            <span class="btn-corner tr"></span>
-            <span class="btn-corner bl"></span>
-            <span class="btn-corner br"></span>
-            Click to Open
-          </button>
-        </div>
+        <!-- Exact Clickable Hitbox from Canva (top:496.93, left:124.32, w:1096.63, h:1525.31 on 1366x2414) -->
+        <a
+          href="#page-2"
+          id="openEnvelopeHitbox"
+          class="canva-el canva-hitbox"
+          aria-label="Click to Open Wedding Invitation"
+          style="left:9.10135%; top:20.5855%; width:80.28071%; height:63.18594%;"
+        ></a>
       </div>
-
-      <!-- ===================================================== -->
-      <!-- 2. MAIN SCROLLABLE INVITATION CONTENT                 -->
-      <!-- ===================================================== -->
-      <main class="invitation-content" id="invitationContent">
-        <div class="inner-gold-border"></div>
-
-        <!-- SECTION A: HERO / SHREE RADHE KRISHNAYA NAMAH -->
-        <section class="section hero-section">
-          <div class="top-arch-garland"></div>
-
-          <div class="hero-header reveal-on-scroll">
-            <!-- Glowing Peacock Feather Emblem -->
-            <div class="peacock-emblem">
-              <svg viewBox="0 0 80 80" class="peacock-feather-icon">
-                <defs>
-                  <radialGradient id="eyeBlue" cx="50%" cy="45%" r="50%">
-                    <stop offset="0%" stop-color="#0b1e5b" />
-                    <stop offset="55%" stop-color="#008891" />
-                    <stop offset="80%" stop-color="#38b000" />
-                    <stop offset="100%" stop-color="#d4a548" />
-                  </radialGradient>
-                </defs>
-                <!-- Golden Halo Rays -->
-                <path d="M40 12 C22 14, 14 34, 25 48 C33 58, 47 58, 55 48 C66 34, 58 14, 40 12 Z" fill="url(#eyeBlue)"
-                  stroke="#f6d88c" stroke-width="1.5" />
-                <ellipse cx="40" cy="34" rx="8" ry="11" fill="#081c45" stroke="#48cae4" stroke-width="1.2" />
-                <path d="M40 72 Q40 48 42 14" stroke="#f6d88c" stroke-width="2" fill="none" />
-                <path
-                  d="M24 22 L14 14 M20 32 L10 28 M22 42 L12 42 M56 22 L66 14 M60 32 L70 28 M58 42 L68 42 M40 12 L40 4"
-                  stroke="#f6d88c" stroke-width="1.3" stroke-linecap="round" />
-              </svg>
-            </div>
-
-            <p class="mantra" data-field="mantra">|| Shree Radhe Krishnaya Namah ||</p>
-
-            <h1 class="hero-couple">
-              <span class="bride-name" data-field="brideName">Ananya</span>
-              <span class="weds-text">weds</span>
-              <span class="groom-name" data-field="groomName">Raghav</span>
-            </h1>
-
-            <div class="lotus-divider small">
-              <span class="div-line"></span>
-              <svg class="lotus-svg" viewBox="0 0 64 36">
-                <path d="M32 4 C27 14, 25 22, 32 30 C39 22, 37 14, 32 4 Z" fill="none" stroke="currentColor"
-                  stroke-width="1.8" />
-                <path d="M32 30 C23 26, 17 18, 19 9 C24 14, 27 21, 32 30 Z" fill="none" stroke="currentColor"
-                  stroke-width="1.8" />
-                <path d="M32 30 C41 26, 47 18, 45 9 C40 14, 37 21, 32 30 Z" fill="none" stroke="currentColor"
-                  stroke-width="1.8" />
-              </svg>
-              <span class="div-line"></span>
-            </div>
-          </div>
-
-          <div class="scene-art-container hero-art-wrap">
-            <img src="assets/hero_couple.jpg" alt="Ananya weds Raghav Radha Krishna Illustration" class="scene-art" />
-            <div class="art-blend-top"></div>
-            <div class="art-blend-bottom"></div>
-          </div>
-        </section>
-
-        <!-- SECTION B: OUR FAMILIES -->
-        <section class="section families-section">
-          <div class="royal-arch-card reveal-on-scroll">
-            <svg class="arch-border-svg" viewBox="0 0 360 440" preserveAspectRatio="none">
-              <path
-                d="M 18,430 L 18,125 Q 18,80 65,68 Q 95,60 115,38 Q 150,5 180,5 Q 210,5 245,38 Q 265,60 295,68 Q 342,80 342,125 L 342,430"
-                fill="rgba(48, 30, 68, 0.72)" stroke="url(#goldGrad)" stroke-width="2.5" />
-              <path
-                d="M 25,425 L 25,128 Q 25,87 69,75 Q 99,67 120,44 Q 152,13 180,13 Q 208,13 240,44 Q 261,67 291,75 Q 335,87 335,128 L 335,425"
-                fill="none" stroke="url(#goldGradLight)" stroke-width="0.9" stroke-opacity="0.6" />
-            </svg>
-
-            <div class="arch-card-content">
-              <div class="peacock-emblem small">
-                <svg viewBox="0 0 80 80" class="peacock-feather-icon">
-                  <path d="M40 12 C22 14, 14 34, 25 48 C33 58, 47 58, 55 48 C66 34, 58 14, 40 12 Z" fill="url(#eyeBlue)"
-                    stroke="#f6d88c" stroke-width="1.5" />
-                  <ellipse cx="40" cy="34" rx="8" ry="11" fill="#081c45" stroke="#48cae4" stroke-width="1.2" />
-                  <path d="M40 72 Q40 48 42 14" stroke="#f6d88c" stroke-width="2" fill="none" />
-                </svg>
-              </div>
-
-              <h2 class="script-heading">Our Families</h2>
-              <p class="italic-blessing" data-field="familyBlessing">
-                With the blessings of our elders<br />and the love of our families
-              </p>
-
-              <div class="ornament-divider"><span>✦</span></div>
-
-              <div class="parents-block">
-                <p class="relation-label">Son of</p>
-                <p class="parent-names" data-field="groomParents">
-                  Mr. Suresh Kumar &amp;<br />Mrs. Meena Suresh
-                </p>
-              </div>
-
-              <div class="ornament-divider"><span>❁</span></div>
-
-              <div class="parents-block">
-                <p class="relation-label">Daughter of</p>
-                <p class="parent-names" data-field="brideParents">
-                  Mr. Rajesh Sharma &amp;<br />Mrs. Kavita Sharma
-                </p>
-              </div>
-
-              <div class="ornament-divider"><span>✦</span></div>
-
-              <p class="invite-line">
-                joyfully invite you to the wedding of<br />their children
-              </p>
-
-              <div class="lotus-divider tiny">
-                <span class="div-line"></span>
-                <span class="lotus-dot">❀</span>
-                <span class="div-line"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Flute, Peacock Feather & Lotus Pond Scene -->
-          <div class="scene-art-container flute-art-wrap">
-            <img src="assets/flute_mandap.png" alt="Sacred Flute and Lotus Pond" class="scene-art" />
-            <div class="art-blend-top"></div>
-            <div class="art-blend-bottom"></div>
-          </div>
-        </section>
-
-        <!-- SECTION C: WEDDING FESTIVITIES -->
-        <section class="section festivities-section">
-          <div class="royal-arch-card festivities-arch reveal-on-scroll">
-            <svg class="arch-border-svg" viewBox="0 0 360 520" preserveAspectRatio="none">
-              <path
-                d="M 18,510 L 18,125 Q 18,80 65,68 Q 95,60 115,38 Q 150,5 180,5 Q 210,5 245,38 Q 265,60 295,68 Q 342,80 342,125 L 342,510"
-                fill="rgba(45, 28, 66, 0.78)" stroke="url(#goldGrad)" stroke-width="2.5" />
-            </svg>
-
-            <div class="arch-card-content">
-              <div class="peacock-emblem small">
-                <svg viewBox="0 0 80 80" class="peacock-feather-icon">
-                  <path d="M40 12 C22 14, 14 34, 25 48 C33 58, 47 58, 55 48 C66 34, 58 14, 40 12 Z" fill="url(#eyeBlue)"
-                    stroke="#f6d88c" stroke-width="1.5" />
-                  <ellipse cx="40" cy="34" rx="8" ry="11" fill="#081c45" stroke="#48cae4" stroke-width="1.2" />
-                  <path d="M40 72 Q40 48 42 14" stroke="#f6d88c" stroke-width="2" fill="none" />
-                </svg>
-              </div>
-
-              <h2 class="script-heading">Wedding<br />Festivities</h2>
-
-              <div class="lotus-divider small">
-                <span class="div-line"></span>
-                <span class="lotus-dot">❀</span>
-                <span class="div-line"></span>
-              </div>
-
-              <!-- Event 1: Haldi -->
-              <div class="festivity-item reveal-on-scroll">
-                <div class="festivity-icon">
-                  <!-- Golden Bowl with Haldi & Marigold SVG -->
-                  <svg viewBox="0 0 80 80">
-                    <defs>
-                      <radialGradient id="haldiYellow" cx="50%" cy="40%" r="50%">
-                        <stop offset="0%" stop-color="#ffe066" />
-                        <stop offset="70%" stop-color="#f59f00" />
-                        <stop offset="100%" stop-color="#b45309" />
-                      </radialGradient>
-                    </defs>
-                    <ellipse cx="40" cy="38" rx="24" ry="11" fill="url(#haldiYellow)" />
-                    <path d="M14 40 C14 60, 66 60, 66 40 Z" fill="url(#goldGrad)" stroke="#fff3bf" stroke-width="1.2" />
-                    <ellipse cx="40" cy="40" rx="26" ry="7" fill="none" stroke="#fff3bf" stroke-width="1.5" />
-                    <circle cx="24" cy="58" r="5" fill="#ff922b" />
-                    <circle cx="56" cy="56" r="6" fill="#fcc419" />
-                    <circle cx="48" cy="61" r="4.5" fill="#ff922b" />
-                  </svg>
-                </div>
-                <div class="festivity-details">
-                  <h3 class="festivity-title" data-field="event1Title">Haldi</h3>
-                  <p class="festivity-meta">
-                    <span data-field="event1Date">15 May 2027</span>
-                    <span class="meta-pipe">|</span>
-                    <span data-field="event1Time">10:00 AM</span>
-                  </p>
-                </div>
-              </div>
-
-              <!-- Event 2: Mehendi -->
-              <div class="festivity-item reveal-on-scroll">
-                <div class="festivity-icon">
-                  <!-- Ornate Mehendi Mandala SVG -->
-                  <svg viewBox="0 0 80 80">
-                    <circle cx="40" cy="40" r="28" fill="rgba(180,130,50,0.18)" stroke="url(#goldGrad)"
-                      stroke-width="1.8" />
-                    <circle cx="40" cy="40" r="21" fill="none" stroke="url(#goldGrad)" stroke-width="1.2"
-                      stroke-dasharray="3 3" />
-                    <circle cx="40" cy="40" r="12" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" />
-                    <circle cx="40" cy="40" r="5" fill="url(#goldGrad)" />
-                    <path
-                      d="M40 12 C45 22, 35 22, 40 12 Z M40 68 C45 58, 35 58, 40 68 Z M12 40 C22 45, 22 35, 12 40 Z M68 40 C58 45, 58 35, 68 40 Z"
-                      stroke="url(#goldGrad)" stroke-width="1.5" fill="url(#goldGrad)" />
-                    <path
-                      d="M20 20 C28 24, 24 28, 20 20 Z M60 60 C52 56, 56 52, 60 60 Z M60 20 C52 24, 56 28, 60 20 Z M20 60 C28 56, 24 52, 20 60 Z"
-                      stroke="url(#goldGrad)" stroke-width="1.5" fill="url(#goldGrad)" />
-                  </svg>
-                </div>
-                <div class="festivity-details">
-                  <h3 class="festivity-title" data-field="event2Title">Mehendi</h3>
-                  <p class="festivity-meta">
-                    <span data-field="event2Date">15 May 2027</span>
-                    <span class="meta-pipe">|</span>
-                    <span data-field="event2Time">4:00 PM</span>
-                  </p>
-                </div>
-              </div>
-
-              <!-- Event 3: Sangeet -->
-              <div class="festivity-item reveal-on-scroll">
-                <div class="festivity-icon">
-                  <!-- Royal Dhol Drum SVG -->
-                  <svg viewBox="0 0 80 80">
-                    <g transform="rotate(-14 40 40)">
-                      <path d="M20 24 Q40 18 60 24 L60 56 Q40 62 20 56 Z" fill="#a8432b" stroke="url(#goldGrad)"
-                        stroke-width="2" />
-                      <ellipse cx="20" cy="40" rx="6" ry="16" fill="#f3d9a4" stroke="url(#goldGrad)" stroke-width="2" />
-                      <ellipse cx="60" cy="40" rx="6" ry="16" fill="#e5c07b" stroke="url(#goldGrad)" stroke-width="2" />
-                      <path d="M25 24 L35 58 L45 22 L55 56" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" />
-                      <path d="M25 56 L35 22 L45 58 L55 24" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" />
-                    </g>
-                  </svg>
-                </div>
-                <div class="festivity-details">
-                  <h3 class="festivity-title" data-field="event3Title">Sangeet</h3>
-                  <p class="festivity-meta">
-                    <span data-field="event3Date">15 May 2027</span>
-                    <span class="meta-pipe">|</span>
-                    <span data-field="event3Time">7:00 PM</span>
-                  </p>
-                </div>
-              </div>
-
-              <!-- Event 4: Wedding -->
-              <div class="festivity-item reveal-on-scroll">
-                <div class="festivity-icon">
-                  <!-- Golden Mandap Canopy SVG -->
-                  <svg viewBox="0 0 80 80">
-                    <path d="M14 32 Q40 10 66 32 Z" fill="url(#goldGrad)" stroke="#fff3bf" stroke-width="1.3" />
-                    <path d="M12 32 L68 32" stroke="#fff3bf" stroke-width="2" />
-                    <line x1="20" y1="32" x2="20" y2="64" stroke="url(#goldGrad)" stroke-width="3" />
-                    <line x1="60" y1="32" x2="60" y2="64" stroke="url(#goldGrad)" stroke-width="3" />
-                    <line x1="30" y1="32" x2="30" y2="60" stroke="url(#goldGrad)" stroke-width="1.8" />
-                    <line x1="50" y1="32" x2="50" y2="60" stroke="url(#goldGrad)" stroke-width="1.8" />
-                    <path d="M20 34 Q30 44 40 34 Q50 44 60 34" fill="none" stroke="#ffccd5" stroke-width="2" />
-                    <rect x="12" y="62" width="56" height="5" rx="2" fill="url(#goldGrad)" />
-                  </svg>
-                </div>
-                <div class="festivity-details">
-                  <h3 class="festivity-title" data-field="event4Title">Wedding</h3>
-                  <p class="festivity-meta">
-                    <span data-field="event4Date">16 May 2027</span>
-                    <span class="meta-pipe">|</span>
-                    <span data-field="event4Time">3:00 PM</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Radha & Krishna Seated from Behind Looking over Lotus Pond -->
-          <div class="scene-art-container back-couple-wrap">
-            <img src="assets/couple_back.png" alt="Radha Krishna by the Lotus Pond" class="scene-art" />
-            <div class="art-blend-top"></div>
-            <div class="art-blend-bottom"></div>
-          </div>
-        </section>
-
-        <!-- SECTION D: THE WEDDING CEREMONY & MANDAP -->
-        <section class="section ceremony-section">
-          <div class="royal-arch-card ceremony-arch reveal-on-scroll">
-            <svg class="arch-border-svg" viewBox="0 0 360 320" preserveAspectRatio="none">
-              <path
-                d="M 18,315 L 18,110 Q 18,70 65,58 Q 95,50 115,30 Q 150,5 180,5 Q 210,5 245,30 Q 265,50 295,58 Q 342,70 342,110 L 342,315"
-                fill="rgba(48, 30, 68, 0.78)" stroke="url(#goldGrad)" stroke-width="2.5" />
-            </svg>
-
-            <div class="arch-card-content">
-              <div class="peacock-emblem small">
-                <svg viewBox="0 0 80 80" class="peacock-feather-icon">
-                  <path d="M40 12 C22 14, 14 34, 25 48 C33 58, 47 58, 55 48 C66 34, 58 14, 40 12 Z" fill="url(#eyeBlue)"
-                    stroke="#f6d88c" stroke-width="1.5" />
-                  <ellipse cx="40" cy="34" rx="8" ry="11" fill="#081c45" stroke="#48cae4" stroke-width="1.2" />
-                  <path d="M40 72 Q40 48 42 14" stroke="#f6d88c" stroke-width="2" fill="none" />
-                </svg>
-              </div>
-
-              <h2 class="script-heading">The Wedding<br />Ceremony</h2>
-
-              <p class="ceremony-invite-caps">
-                WE REQUEST THE HONOUR OF<br />
-                YOUR GRACIOUS PRESENCE AS WE<br />
-                TIE THE KNOT
-              </p>
-
-              <!-- 3-Column Date Badge -->
-              <div class="ceremony-date-badge">
-                <div class="badge-col" data-field="ceremonyDay">SUNDAY</div>
-                <div class="badge-divider"></div>
-                <div class="badge-col badge-center">
-                  <span class="big-date" data-field="ceremonyDateNum">16</span>
-                  <span class="month-year" data-field="ceremonyMonthYear">MAY<br />2027</span>
-                </div>
-                <div class="badge-divider"></div>
-                <div class="badge-col" data-field="ceremonyTime">3:00 PM</div>
-              </div>
-
-              <div class="lotus-divider small">
-                <span class="div-line"></span>
-                <span class="lotus-dot">❀</span>
-                <span class="div-line"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Floral Mandap Ceremony Illustration -->
-          <div class="scene-art-container mandap-art-wrap">
-            <img src="assets/wedding_mandap.png" alt="Sacred Wedding Mandap Ceremony" class="scene-art" />
-            <div class="art-blend-top"></div>
-            <div class="art-blend-bottom"></div>
-          </div>
-        </section>
-
-        <!-- SECTION E: VENUE & LOCATION -->
-        <section class="section venue-section">
-          <div class="royal-arch-card venue-arch reveal-on-scroll">
-            <svg class="arch-border-svg" viewBox="0 0 360 400" preserveAspectRatio="none">
-              <path
-                d="M 18,395 L 18,110 Q 18,70 65,58 Q 95,50 115,30 Q 150,5 180,5 Q 210,5 245,30 Q 265,50 295,58 Q 342,70 342,110 L 342,395"
-                fill="rgba(45, 28, 66, 0.8)" stroke="url(#goldGrad)" stroke-width="2.5" />
-            </svg>
-
-            <div class="arch-card-content">
-              <div class="peacock-emblem small">
-                <svg viewBox="0 0 80 80" class="peacock-feather-icon">
-                  <path d="M40 12 C22 14, 14 34, 25 48 C33 58, 47 58, 55 48 C66 34, 58 14, 40 12 Z" fill="url(#eyeBlue)"
-                    stroke="#f6d88c" stroke-width="1.5" />
-                  <ellipse cx="40" cy="34" rx="8" ry="11" fill="#081c45" stroke="#48cae4" stroke-width="1.2" />
-                  <path d="M40 72 Q40 48 42 14" stroke="#f6d88c" stroke-width="2" fill="none" />
-                </svg>
-              </div>
-
-              <h2 class="script-heading">Venue &amp; Location</h2>
-
-              <!-- Golden Palace Silhouette SVG -->
-              <div class="palace-silhouette">
-                <svg viewBox="0 0 220 75">
-                  <path d="M10 68 L210 68" stroke="url(#goldGrad)" stroke-width="2" />
-                  <!-- Main Dome -->
-                  <path d="M90 68 L90 36 Q110 12 130 36 L130 68" fill="rgba(212,165,72,0.22)" stroke="url(#goldGrad)"
-                    stroke-width="1.6" />
-                  <line x1="110" y1="10" x2="110" y2="20" stroke="url(#goldGrad)" stroke-width="1.6" />
-                  <!-- Side Domes -->
-                  <path d="M55 68 L55 44 Q72 26 90 44 L90 68" fill="rgba(212,165,72,0.16)" stroke="url(#goldGrad)"
-                    stroke-width="1.4" />
-                  <path d="M130 68 L130 44 Q148 26 165 44 L165 68" fill="rgba(212,165,72,0.16)" stroke="url(#goldGrad)"
-                    stroke-width="1.4" />
-                  <!-- Minarets -->
-                  <rect x="35" y="30" width="10" height="38" fill="rgba(212,165,72,0.2)" stroke="url(#goldGrad)"
-                    stroke-width="1.3" />
-                  <path d="M33 30 Q40 18 47 30 Z" fill="url(#goldGrad)" />
-                  <rect x="175" y="30" width="10" height="38" fill="rgba(212,165,72,0.2)" stroke="url(#goldGrad)"
-                    stroke-width="1.3" />
-                  <path d="M173 30 Q180 18 187 30 Z" fill="url(#goldGrad)" />
-                  <!-- Arches -->
-                  <path d="M102 68 L102 50 Q110 42 118 50 L118 68" fill="#2b193e" stroke="url(#goldGrad)"
-                    stroke-width="1.2" />
-                  <path d="M67 68 L67 54 Q72 48 77 54 L77 68" fill="#2b193e" stroke="url(#goldGrad)" stroke-width="1" />
-                  <path d="M143 68 L143 54 Q148 48 153 54 L153 68" fill="#2b193e" stroke="url(#goldGrad)"
-                    stroke-width="1" />
-                </svg>
-              </div>
-
-              <h3 class="venue-name" data-field="venueName">
-                The Windsong Estate<br />Wedding Center
-              </h3>
-              <p class="venue-city" data-field="venueCity">Bangalore, Karnataka</p>
-
-              <!-- Gold Styled QR Code Box + Direct Map Link -->
-              <a id="venueMapLink" href="https://maps.google.com/?q=The+Windsong+Estate+Wedding+Center+Bangalore"
-                target="_blank" rel="noopener noreferrer" class="qr-card" title="Click or Scan to Open Google Maps">
-                <div class="qr-box">
-                  <img id="qrImage"
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=f5d98e&bgcolor=331f4a&data=https%3A%2F%2Fmaps.google.com%2F%3Fq%3DThe%2BWindsong%2BEstate%2BWedding%2BCenter%2BBangalore"
-                    alt="Scan for Venue Location QR Code" />
-                </div>
-                <span class="qr-caption">Scan or Tap for Location</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Enchanted Palace Pavilion by the Lotus Lake + Footer Message -->
-          <div class="scene-art-container palace-art-wrap">
-            <img src="assets/venue_palace.png" alt="Enchanted Wedding Pavilion at Night" class="scene-art" />
-            <div class="art-blend-top"></div>
-            <div class="palace-footer-overlay reveal-on-scroll">
-              <p class="closing-wish" data-field="closingWish">
-                We look forward to<br />
-                celebrating this special day<br />
-                with you!
-              </p>
-            </div>
-          </div>
-        </section>
-
-      </main>
-    </div>
+    </section>
   </div>
 
-  <!-- ===================================================== -->
-  <!-- 3. QUICK CUSTOMIZE DRAWER (Edit Names, Dates, Venue)  -->
-  <!-- ===================================================== -->
+  <!-- =================================================================== -->
+  <!-- PAGE 2: MAIN SCROLLABLE INVITATION (5 Stacked 1366px Canva Sections)-->
+  <!-- =================================================================== -->
+  <main id="page2Invitation" class="page2-invitation hidden-page">
+
+      <!-- SECTION 1: PBmtkfbTfg9PdgLq (1366x2417) -->
+      <section class="canva-section" id="PBmtkfbTfg9PdgLq">
+        <!-- Full-viewport blurred/extended atmospheric backdrop for wide desktop screens -->
+        <div class="desktop-fullbleed-bg" style="background-image: url('assets/media/d08ba2f699ee50cfffe8611b63b9087f.png');"></div>
+        <!-- 1:1 Aspect-Ratio Canva Stage (1366 x 2417) -->
+        <div class="canva-stage" style="--sec-w:1366; --sec-h:2417; aspect-ratio: 1366 / 2417;">
+          
+          <div class="canva-el canva-section-bg" id="LBNpZSx18kzsXGFs" style="left:0.00000%; top:0.00000%; width:100.00000%; height:100.47331%;">
+            <img src="assets/media/d08ba2f699ee50cfffe8611b63b9087f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBFzyKC6lfk3VDDZ" style="left:0.00000%; top:0.02689%; width:39.63836%; height:38.25817%;">
+            <img src="assets/media/db7d2f4c170f8c41e026529c9bb2c6ea.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBZxfzn4Jkkl896b" style="left:60.36164%; top:0.02689%; width:39.63836%; height:38.25817%;">
+            <img src="assets/media/5562c92a959c1f147e09d6352d2122eb.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBzrPF5Gd0WDtsrT" style="left:0.00000%; top:0.02689%; width:47.92753%; height:28.70873%;">
+            <img src="assets/media/1566128c56154d577d8064cbb5155fba.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB1CJbJ3zbPFRqvG" style="left:81.19034%; top:0.02689%; width:18.80966%; height:27.50724%;">
+            <img src="assets/media/b0ec3f19bed4dbb0f2ba035b6d3916b9.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBJ7YD2dTjd9HrLD" style="left:45.80234%; top:8.37484%; width:10.52050%; height:6.00579%;">
+            <img src="assets/media/5956c0a0d12298ceee4565c57e9f5134.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBT2bBxzWLzX6YF8" style="left:30.45681%; top:14.14729%; width:38.10469%; height:1.50062%; font-family:'Cardo', serif; font-size:calc(2.3405 * var(--cqw)); font-style:normal; color:#f4cda6; line-height:1.3345; letter-spacing:0.0200em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="mantra">|| Three Radhe Krishnaaya Namah ||</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LB1GJQ5wQv3NZNNY" style="left:35.38799%; top:16.72321%; width:29.22401%; height:3.66363%;">
+            <img src="assets/media/06d24194eb444289c8fb9a7a944f475d.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LB3NYz6q4zbmBV6g" style="left:25.76061%; top:19.29624%; width:40.03587%; height:8.30865%; font-family:'Anastasia Script', cursive; font-size:calc(12.3849 * var(--cqw)); font-style:normal; color:#f4cda6; line-height:1.3870; letter-spacing:0.0000em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="brideName">Ananya</div>
+          </div>
+          <div class="canva-el canva-text" id="LBj0L28pC33NDS2D" style="left:46.50366%; top:26.06289%; width:7.72767%; height:3.60157%; font-family:'Anastasia Script', cursive; font-size:calc(5.4442 * var(--cqw)); font-style:normal; color:#f4cda6; line-height:1.3705; letter-spacing:0.0000em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner">weds</div>
+          </div>
+          <div class="canva-el canva-text" id="LBbVyBLb1t59v9c9" style="left:30.45681%; top:27.86347%; width:35.83748%; height:8.30865%; font-family:'Anastasia Script', cursive; font-size:calc(12.3849 * var(--cqw)); font-style:normal; color:#f4cda6; line-height:1.3870; letter-spacing:0.0000em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="groomName">Raghav</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBKGy7W8NMsmr4Pr" style="left:35.38799%; top:35.88250%; width:29.22401%; height:3.60364%;">
+            <img src="assets/media/37ea662001cbd4ce13b21a85d3839d85.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBZJQBmmKzYrxYbQ" style="left:0.00000%; top:34.68142%; width:27.09883%; height:40.66074%;">
+            <img src="assets/media/e758461376dd77ccb4894571e46045b5.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBKGvjtSYtPqR01n" style="left:81.19034%; top:46.63302%; width:10.52050%; height:9.60943%;">
+            <img src="assets/media/c309fb63e9817fc4acfafa51f55a2496.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBNczh7DSHHrW7bX" style="left:89.47950%; top:43.02938%; width:8.50146%; height:8.40836%;">
+            <img src="assets/media/affca435f84b4deaebcedb1a383ba8e4.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBBFrK7X1zDBHgjM" style="left:14.55930%; top:43.02938%; width:48.03367%; height:37.11709%;">
+            <img src="assets/media/4a9e4d981b17fd19006320b5c7c4c428.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBMXPp1K9KDjCNb2" style="left:54.09151%; top:38.22466%; width:27.20498%; height:38.31816%;">
+            <img src="assets/media/240acdd1da41a2924924017863d79e42.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB5rFFYBfRmpWglj" style="left:0.00000%; top:74.14067%; width:27.09883%; height:23.96400%;">
+            <img src="assets/media/91395dbacc0c1d4f01b8111da7812d74.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB8BVWTzTMmV57v1" style="left:77.04539%; top:77.68391%; width:22.95461%; height:14.41456%;">
+            <img src="assets/media/79190091d98e9d98063c3dca99b41211.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB1BCVlD2RstPmwG" style="left:66.63104%; top:78.88540%; width:14.66545%; height:4.86471%;">
+            <img src="assets/media/5508693b31544dd193ccc472da2ddb52.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB2Mlnkq62gfFHCn" style="left:24.97365%; top:82.48904%; width:18.80966%; height:4.86471%;">
+            <img src="assets/media/f7b1587242e78e10d6b6e0b873e3d7e1.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBKBqyQFdpjKwbLf" style="left:66.63104%; top:87.29375%; width:25.07980%; height:6.00579%;">
+            <img src="assets/media/56ca5403764f9e01ff6466a549754613.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBQxSs7WGWfhX739" style="left:52.07247%; top:86.09268%; width:6.27013%; height:2.40257%;">
+            <img src="assets/media/ae7e3b44c63180cf5658005bab274cec.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBlZBtNxB4P8kqqb" style="left:62.48682%; top:89.63591%; width:10.52050%; height:2.46256%;">
+            <img src="assets/media/ccb3f4e67a9ad9c38b8c4e3b49c8afcd.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBX2WsRjlq5kxLPx" style="left:37.40703%; top:93.23955%; width:10.52050%; height:3.66363%;">
+            <img src="assets/media/0d7c6eaf2fa320281b74d9179693072a.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBMWSM4ZgTyVfzFF" style="left:68.65007%; top:92.03848%; width:12.64641%; height:3.66363%;">
+            <img src="assets/media/53f7a03fa5b43918c312e76d768e935a.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBGxc9mflrsGjwJR" style="left:87.46047%; top:90.83740%; width:12.53953%; height:3.66363%;">
+            <img src="assets/media/159a6f72def61228fb3a14c062edc36f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBFX1mPCYhRtHbTC" style="left:47.82138%; top:98.04427%; width:12.64641%; height:2.40257%;">
+            <img src="assets/media/1fe5242a559b0630c2eb5ca5d678723f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB34tgT6gQHn4FK7" style="left:4.14422%; top:93.23955%; width:10.52050%; height:3.66363%;">
+            <img src="assets/media/b41416844e74a3878190630fd25725bd.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBRncvjcFhxHP5r7" style="left:87.46047%; top:94.44063%; width:10.52050%; height:2.46256%;">
+            <img src="assets/media/5a4d5b34420b1036756822055374893f.png" alt="" draggable="false" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PB385PvthP8WDJw5 (1366x2415) -->
+      <section class="canva-section" id="PB385PvthP8WDJw5">
+        <!-- Full-viewport blurred/extended atmospheric backdrop for wide desktop screens -->
+        <div class="desktop-fullbleed-bg" style="background-image: url('assets/media/9e11bb89f4e21abdcb26000173a6880f.png');"></div>
+        <!-- 1:1 Aspect-Ratio Canva Stage (1366 x 2415) -->
+        <div class="canva-stage" style="--sec-w:1366; --sec-h:2415; aspect-ratio: 1366 / 2415;">
+          
+          <div class="canva-el canva-section-bg" id="LB9mdPvRYb5dHTxC" style="left:0.00000%; top:0.00000%; width:100.00000%; height:100.55652%;">
+            <img src="assets/media/9e11bb89f4e21abdcb26000173a6880f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBjnqNj1FWw7J4KZ" style="left:0.00000%; top:0.02692%; width:20.93485%; height:32.33913%;">
+            <img src="assets/media/19fcbe5c3b2309fd5082289e036d5df1.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBmvZrt6PjFFkfWc" style="left:0.00000%; top:0.02692%; width:41.76428%; height:45.50311%;">
+            <img src="assets/media/3796f8f46731d599454e1d75c4a9524c.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB0rLNzn0P0zqy5W" style="left:54.09151%; top:0.02692%; width:45.90849%; height:21.57930%;">
+            <img src="assets/media/6d3e0fc4eeb92422327688ee6d6bdbba.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBwKhk4W88pslPzb" style="left:52.07247%; top:0.02692%; width:47.92753%; height:56.26253%;">
+            <img src="assets/media/af3d5d3cebca158ff0d3f75f5faa99c5.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBNMznCNS8CYPTbZ" style="left:45.80234%; top:4.77557%; width:10.52050%; height:6.07122%;">
+            <img src="assets/media/d1530ae5eb3144c3e1501de8466d66fd.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBgPwj0vGqt0TM64" style="left:27.05417%; top:11.36273%; width:46.39971%; height:6.04348%; font-family:'Snell Roundhand', cursive; font-size:calc(9.0447 * var(--cqw)); font-style:normal; color:#f2d1ad; line-height:1.3813; letter-spacing:0.0000em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="ourFamiliesHeading">Our Families</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBzNYTrPBJx1zhx9" style="left:33.26281%; top:16.73706%; width:35.49414%; height:2.46460%;">
+            <img src="assets/media/06da4ea34195ef525a1d99b6f24ce763.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LB2qzN8trfZq9q7y" style="left:25.64788%; top:19.80497%; width:50.21742%; height:3.57930%; font-family:'Lora', serif; font-size:calc(2.6653 * var(--cqw)); font-style:italic; color:#f2d1ad; line-height:1.2370; letter-spacing:0.0498em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="familyBlessing">With the blessings of our elders<br/>and the love of our families</div>
+          </div>
+          <div class="canva-el canva-text" id="LBSYWsXSZz15mRkB" style="left:32.96340%; top:28.14617%; width:34.58126%; height:4.71139%; font-family:'Lora', serif; font-size:calc(3.4704 * var(--cqw)); font-style:normal; color:#f2d1ad; line-height:1.2500; letter-spacing:0.0200em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="groomParents">Mr. Suresh Kumar &<br/>Mrs. Meena Suresh</div>
+          </div>
+          <div class="canva-el canva-text" id="LBt1Z00y2SGbMSnS" style="left:32.63250%; top:40.21822%; width:35.24378%; height:4.71139%; font-family:'Lora', serif; font-size:calc(3.4704 * var(--cqw)); font-style:normal; color:#f2d1ad; line-height:1.2500; letter-spacing:0.0200em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="brideParents">Mr. Rajesh Sharma &<br/>Mrs. Kavita Sharma</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBLfhD5NPp0XyP7j" style="left:37.40703%; top:45.46957%; width:25.18594%; height:2.46460%;">
+            <img src="assets/media/48a777aa524ca3cbb2bc6515e9a10c8c.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBkLYDzCgV2KnK4N" style="left:25.64788%; top:48.59503%; width:50.21742%; height:4.00455%; font-family:'Lora', serif; font-size:calc(2.7763 * var(--cqw)); font-style:italic; color:#f2d1ad; line-height:1.3750; letter-spacing:0.0498em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="inviteLine">joyfully invite you to the wedding of<br/>their children</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBZxnWbcNWDv7tH3" style="left:33.26281%; top:53.82484%; width:33.47511%; height:2.46460%;">
+            <img src="assets/media/e1a49061d5efbdaa970e25f3eb729658.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBpB64MtvHtC0dLh" style="left:0.00000%; top:43.06501%; width:22.95461%; height:39.55197%;">
+            <img src="assets/media/45578f056942c00b4a0e73ddd51be34a.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBDRwSncMPJFrzTt" style="left:6.16398%; top:58.63354%; width:12.64641%; height:6.01077%;">
+            <img src="assets/media/e6eef39cb03edd2bc9fb966afaba7587.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB9HGQFxbYC00RCM" style="left:14.55930%; top:62.24017%; width:8.39531%; height:16.77060%;">
+            <img src="assets/media/73c8ae18efac6719b15676cd69ac69ba.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBMb9RVqXP4QFcVv" style="left:45.80234%; top:61.03810%; width:54.19766%; height:23.98385%;">
+            <img src="assets/media/780b390b1161028319a96bd9def97889.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBp0HkgyYpHZZKZx" style="left:0.00000%; top:77.74824%; width:22.95461%; height:19.23520%;">
+            <img src="assets/media/018f38aee63314fbb0060258623639c6.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBJ6dVZgXs9WJwcd" style="left:14.55930%; top:86.16398%; width:20.93485%; height:13.22402%;">
+            <img src="assets/media/770288ea5eca6df119e574e11e9c986e.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBzryvxvvd6BRWDG" style="left:37.40703%; top:78.95072%; width:25.18594%; height:7.27329%;">
+            <img src="assets/media/5cba963bc8b911f96f5042819d5cecca.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBXvSx78ytP9w8f7" style="left:72.90117%; top:88.50807%; width:27.09883%; height:12.02195%;">
+            <img src="assets/media/bd4e8a4b0546fd20c0abdf3c05cd4e8e.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBqLChxFVwFRD88G" style="left:60.36164%; top:92.11470%; width:14.66545%; height:4.86874%;">
+            <img src="assets/media/0302a20f84244496dae2280f2a5a1b4f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBphVzt0q1DgVmPj" style="left:24.89092%; top:26.31304%; width:50.21742%; height:1.84513%; font-family:'Lora', serif; font-size:calc(2.7763 * var(--cqw)); font-style:italic; color:#f2d1ad; line-height:1.3750; letter-spacing:0.0498em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner">Son of</div>
+          </div>
+          <div class="canva-el canva-text" id="LBMzxVbKjdJzDtnr" style="left:24.80893%; top:38.24099%; width:50.21742%; height:1.84513%; font-family:'Lora', serif; font-size:calc(2.7763 * var(--cqw)); font-style:italic; color:#f2d1ad; line-height:1.3750; letter-spacing:0.0498em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner">Daughter of</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LB2MGqsb6fN9Lr2v" style="left:32.38214%; top:35.30559%; width:35.49414%; height:2.46460%;">
+            <img src="assets/media/06da4ea34195ef525a1d99b6f24ce763.png" alt="" draggable="false" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PBDmjdSbLqxSMSYZ (1366x2425) -->
+      <section class="canva-section" id="PBDmjdSbLqxSMSYZ">
+        <!-- Full-viewport blurred/extended atmospheric backdrop for wide desktop screens -->
+        <div class="desktop-fullbleed-bg" style="background-image: url('assets/media/659b4f7348cc257127e4836b7c29c771.png');"></div>
+        <!-- 1:1 Aspect-Ratio Canva Stage (1366 x 2425) -->
+        <div class="canva-stage" style="--sec-w:1366; --sec-h:2425; aspect-ratio: 1366 / 2425;">
+          
+          <div class="canva-el canva-section-bg" id="LBpRpN5s9S5fKmFQ" style="left:0.00000%; top:0.00000%; width:100.00000%; height:100.14186%;">
+            <img src="assets/media/659b4f7348cc257127e4836b7c29c771.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBfG3wF2ySvJS0Rr" style="left:0.00000%; top:0.02680%; width:43.78331%; height:50.04454%;">
+            <img src="assets/media/6074272d6502187f924aa518ef5f3f91.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBdr92FdykFPJjtq" style="left:56.21669%; top:0.02680%; width:43.78331%; height:50.04454%;">
+            <img src="assets/media/ae558b025ad4b849559675f836352127.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB5kNYfy7HtGFsqx" style="left:0.00000%; top:0.02680%; width:33.36896%; height:26.21938%;">
+            <img src="assets/media/2dc727a2c3ea7fce0c6357e09f03e292.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB8C91JMJW8pFhwX" style="left:60.36164%; top:0.02680%; width:39.63836%; height:23.88495%;">
+            <img src="assets/media/8803ca9259de3d93b07e802328d399bc.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB2xhCCjvbvVxm1w" style="left:45.80234%; top:2.36124%; width:10.52050%; height:6.04619%;">
+            <img src="assets/media/4d28ca80110523ba202258b86d8d65ae.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LB9VMTkBgHNxcNQS" style="left:33.00439%; top:7.24948%; width:31.95388%; height:11.63918%; font-family:'Anastasia Script', cursive; font-size:calc(9.8906 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8947; letter-spacing:-0.0200em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner">Wedding<br/>Festivities</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBD9N4H9MZ3sMfLZ" style="left:33.26281%; top:17.86557%; width:35.49414%; height:3.65155%;">
+            <img src="assets/media/62d6d37004428e9ee9df7bbea7d72b14.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB1cLwkcJwMd3jZz" style="left:18.70351%; top:21.45691%; width:18.80966%; height:7.18351%;">
+            <img src="assets/media/59aaf1c64f5fcd9f11a47dc724d3b0fe.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBSFpcYGBTk0vv3S" style="left:39.53221%; top:21.45691%; width:2.23133%; height:7.18351%;">
+            <img src="assets/media/ac661741edf36ecd206a9b51bd68960d.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBKYpqS4JgMT1Gyg" style="left:45.87408%; top:22.16948%; width:12.41654%; height:3.67175%; font-family:'Anastasia Script', cursive; font-size:calc(5.5400 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8770; letter-spacing:-0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event1Title">Haldi</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBbltgN3MSNjMZmR" style="left:64.50586%; top:25.04866%; width:2.23133%; height:3.59175%;">
+            <img src="assets/media/471c27acd4dab24753b74150cab1c09f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB5MSBDMVPjp7bl9" style="left:18.70351%; top:29.77773%; width:16.79063%; height:8.38062%;">
+            <img src="assets/media/38a529a87b6dd9b71c3f3b65bd0433c1.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBYhT1wkcgjYn7wJ" style="left:39.53221%; top:30.97526%; width:2.23133%; height:7.18351%;">
+            <img src="assets/media/4436de2e6f4783037602b03eb98a0656.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBj4mdxlDxXJ7l52" style="left:45.82577%; top:31.40619%; width:17.25695%; height:3.67175%; font-family:'Anastasia Script', cursive; font-size:calc(5.5400 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8770; letter-spacing:-0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event2Title">Mehendi</div>
+          </div>
+          <div class="canva-el canva-text" id="LBCF6QTTNSbcKLxZ" style="left:45.81991%; top:35.06804%; width:17.85139%; height:1.85526%; font-family:'Lora', serif; font-size:calc(2.8848 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8421; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event2Date">15 May 2027</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBFkKCplc619HrgC" style="left:64.50586%; top:34.56701%; width:2.23133%; height:3.59175%;">
+            <img src="assets/media/ce22c1f7aee15eebed228f1a99605296.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBK8F3jLNRK7wJ94" style="left:68.28184%; top:35.06804%; width:11.67789%; height:1.85526%; font-family:'Lora', serif; font-size:calc(2.8848 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8421; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event2Time">4:00 PM</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBDb4whmQsgWcB69" style="left:18.70351%; top:38.09856%; width:62.59297%; height:2.45443%;">
+            <img src="assets/media/4019ed25cde9a1856bd9bc147b235f93.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBvbZH9pH1PFy0qV" style="left:18.70351%; top:39.29608%; width:18.80966%; height:7.24330%;">
+            <img src="assets/media/657f2a86b51d98f6c78b240113e2e62c.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBJLLgP74gCDwYBv" style="left:39.53221%; top:39.29608%; width:2.23133%; height:8.44041%;">
+            <img src="assets/media/d6011fbf5250b452c61a9dd4f74a73d5.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBFHwf93Cl1mLMcC" style="left:45.84773%; top:40.64289%; width:15.03880%; height:3.67175%; font-family:'Anastasia Script', cursive; font-size:calc(5.5400 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8770; letter-spacing:-0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event3Title">Sangeet</div>
+          </div>
+          <div class="canva-el canva-text" id="LBnjr5cp9VqfWFzJ" style="left:45.81991%; top:44.30474%; width:17.85139%; height:1.85526%; font-family:'Lora', serif; font-size:calc(2.8848 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8421; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event3Date">15 May 2027</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LB9s1rXrH4dyVMnC" style="left:64.50586%; top:44.08495%; width:4.25110%; height:2.45443%;">
+            <img src="assets/media/01dcf1154280cb7b2c868d193c552909.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBWtCBVmFtsj35Vm" style="left:69.45534%; top:44.30474%; width:11.43924%; height:1.85526%; font-family:'Lora', serif; font-size:calc(2.8848 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8421; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event3Time">7:00 PM</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBlJg2LsBm0K4c6M" style="left:18.70351%; top:46.47918%; width:62.59297%; height:3.59175%;">
+            <img src="assets/media/c73960cacadd6a1d808b6e7a8900ecd0.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBHvCjpWDtpNsMGL" style="left:18.70351%; top:48.87381%; width:20.93485%; height:9.57773%;">
+            <img src="assets/media/1e42e4dda91723a63baa78036360a4e9.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBWn6xbPR4LSVfF6" style="left:39.53221%; top:50.07093%; width:2.23133%; height:7.18351%;">
+            <img src="assets/media/7e36b9e69a10a338bde3de8c54b04e84.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LB5Gfzf43M9wmxdP" style="left:45.82870%; top:50.31959%; width:16.93777%; height:3.67175%; font-family:'Anastasia Script', cursive; font-size:calc(5.5400 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8770; letter-spacing:-0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event4Title">Wedding</div>
+          </div>
+          <div class="canva-el canva-text" id="LB5k06kZpXGP30Qg" style="left:45.81845%; top:53.98144%; width:17.95168%; height:1.85526%; font-family:'Lora', serif; font-size:calc(2.8848 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8421; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event4Date">16 May 2027</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBgGjL8N36Rs3ZrB" style="left:64.50586%; top:53.60289%; width:4.25110%; height:3.65155%;">
+            <img src="assets/media/bfc889f49d1a7d3285100d1487b69c2e.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBVFt5nNhBwx06qP" style="left:69.45242%; top:53.98144%; width:11.72182%; height:1.85526%; font-family:'Lora', serif; font-size:calc(2.8848 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8421; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event4Time">3:00 PM</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LB9s7QMrYB6lJRdZ" style="left:18.70351%; top:57.19464%; width:62.59297%; height:2.45443%;">
+            <img src="assets/media/79e1f65fa3f8eebfc8bc6ea8f9e54c31.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB0YN2RM50xlY5gK" style="left:0.00000%; top:51.20825%; width:16.68448%; height:28.67381%;">
+            <img src="assets/media/6d28274a386e34c7ed6de737afe60172.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBcdfqXk5FsbSCGv" style="left:81.19034%; top:52.40577%; width:18.80966%; height:17.95835%;">
+            <img src="assets/media/0424569dae17cef5888a742acd61fcfc.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBwplQF57myLJt1P" style="left:0.00000%; top:75.09320%; width:33.36896%; height:25.02227%;">
+            <img src="assets/media/63949825e45deee6e3abb509825e3673.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBtHKCshYHbSphvQ" style="left:72.90117%; top:84.61113%; width:27.09883%; height:15.50433%;">
+            <img src="assets/media/ee4075dca1b128334b5911c439fb3367.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBT19nTFv6WMQksc" style="left:10.41435%; top:59.58887%; width:81.29649%; height:38.19175%;">
+            <img src="assets/media/31fd47d7e36ce7cfe2a9db5423ff10f4.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBr5XkMJtwc1vVsv" style="left:10.41435%; top:73.89608%; width:12.53953%; height:4.78887%;">
+            <img src="assets/media/bf2b67eb090655b0caf952a5d7b29e41.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB5GgcRh7LTrZb56" style="left:83.31552%; top:76.23052%; width:8.39531%; height:4.84866%;">
+            <img src="assets/media/6a84575a381b5c1ba8d4f25706434354.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB8W78kzqjpWV2SK" style="left:62.48682%; top:96.52371%; width:8.39531%; height:3.59175%;">
+            <img src="assets/media/0957fe5dc277bf503a0d08888415709f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB4RSVQDC74KQFPJ" style="left:24.97365%; top:97.72082%; width:10.52050%; height:2.39464%;">
+            <img src="assets/media/fa28fe162394c2dfe450aa08219b4412.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBZKSyXRZtw9qypr" style="left:45.99854%; top:25.86515%; width:21.96120%; height:1.83711%; font-family:'Lora', serif; font-size:calc(2.7763 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8750; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event1Date">15 May 2027</div>
+          </div>
+          <div class="canva-el canva-text" id="LBlRMc4w9vMKfrnR" style="left:67.51977%; top:25.86515%; width:21.96120%; height:1.83711%; font-family:'Lora', serif; font-size:calc(2.7763 * var(--cqw)); font-style:normal; color:#f4d2ac; line-height:0.8750; letter-spacing:0.0200em; text-align:left; text-transform:none;">
+            <div class="canva-text-inner" data-field="event1Time">10:00 AM</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBQcG9HxJ3h52VTW" style="left:17.68521%; top:27.73196%; width:62.59297%; height:3.59175%;">
+            <img src="assets/media/c73960cacadd6a1d808b6e7a8900ecd0.png" alt="" draggable="false" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: PBfpgdXykddyjHHt (1366x2410) -->
+      <section class="canva-section" id="PBfpgdXykddyjHHt">
+        <!-- Full-viewport blurred/extended atmospheric backdrop for wide desktop screens -->
+        <div class="desktop-fullbleed-bg" style="background-image: url('assets/media/05370bff72dc7e2552b79cd3c8775511.png');"></div>
+        <!-- 1:1 Aspect-Ratio Canva Stage (1366 x 2410) -->
+        <div class="canva-stage" style="--sec-w:1366; --sec-h:2410; aspect-ratio: 1366 / 2410;">
+          
+          <div class="canva-el canva-section-bg" id="LBk8C2jL82S3mVLv" style="left:0.00000%; top:0.00000%; width:100.00000%; height:100.65353%;">
+            <img src="assets/media/05370bff72dc7e2552b79cd3c8775511.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBQnvrltmSFbhrbh" style="left:0.00000%; top:0.00083%; width:43.78331%; height:47.94647%;">
+            <img src="assets/media/365a18b0a0ae3791b0ed777f6319b171.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBkV9Z2ntZ8pLWMs" style="left:56.21669%; top:0.00083%; width:43.78331%; height:47.94647%;">
+            <img src="assets/media/9fa04946a01f9401e67efaca458e6375.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBp7qg8DFj9Vzg0V" style="left:0.00000%; top:0.00083%; width:37.51318%; height:27.58714%;">
+            <img src="assets/media/8bdb21d9541b163b8894a4d1ec46da67.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBN8FPrcxfWdWrrn" style="left:58.23572%; top:0.00083%; width:41.76428%; height:26.38257%;">
+            <img src="assets/media/75a84b0ebe83da125659824bc7a622a2.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBhvZ64hMZqYQQMG" style="left:45.80234%; top:2.35021%; width:10.52050%; height:6.08382%;">
+            <img src="assets/media/f99217b788e550fbdeb8e2bac0200e79.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB3lG1xbD3lfb8cN" style="left:41.65813%; top:7.16888%; width:16.68448%; height:2.46971%;">
+            <img src="assets/media/79563d0c581f3e1030dd0cbdab376547.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LB4vZ1TRw5jzrRj2" style="left:24.01977%; top:9.01909%; width:50.69400%; height:11.55353%; font-family:'Anastasia Script', cursive; font-size:calc(10.2376 * var(--cqw)); font-style:normal; color:#f2cfaa; line-height:0.7966; letter-spacing:0.0000em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner">The Wedding<br/>Ceremony</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBsJq9vyYQDKP9FJ" style="left:29.11786%; top:19.15560%; width:41.76428%; height:3.61411%;">
+            <img src="assets/media/3994166e06c494bf0a99fc98de48c28b.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBt44D1mNldblSTx" style="left:24.97657%; top:24.04813%; width:48.78111%; height:5.20913%; font-family:'Ovo', serif; font-size:calc(2.2976 * var(--cqw)); font-style:normal; color:#f2cfaa; line-height:1.4349; letter-spacing:0.1499em; text-align:center; text-transform:uppercase;">
+            <div class="canva-text-inner">We request the honour of<br/>your gracious presence as we<br/>tie the knot</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBNMs1g1pRyndYmm" style="left:18.70351%; top:32.34689%; width:25.07980%; height:6.02324%;">
+            <img src="assets/media/499a48befb9aba4e12e96e5ae48626f3.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBN7c3Q1DDm5VyTb" style="left:46.27599%; top:30.38465%; width:8.05637%; height:5.16846%; font-family:'Ovo', serif; font-size:calc(7.7433 * var(--cqw)); font-style:normal; color:#f2cfaa; line-height:1.4790; letter-spacing:0.0498em; text-align:center; text-transform:uppercase;">
+            <div class="canva-text-inner" data-field="ceremonyDateNum">16</div>
+          </div>
+          <div class="canva-el canva-text" id="LBkkmLm1ZRNNJwnt" style="left:46.85725%; top:34.95394%; width:6.89458%; height:3.50000%; font-family:'Ovo', serif; font-size:calc(2.8130 * var(--cqw)); font-style:normal; color:#f2cfaa; line-height:1.0487; letter-spacing:0.0498em; text-align:center; text-transform:uppercase;">
+            <div class="canva-text-inner" data-field="ceremonyMonthYear">May<br/>2027</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBvNXCzSX2JcmKWh" style="left:58.23572%; top:32.34689%; width:23.06076%; height:6.02324%;">
+            <img src="assets/media/2359fce6e1591e1cf9fdc59c7c898bee.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBhL7rWFjQN6QnDt" style="left:31.24305%; top:38.30996%; width:37.51318%; height:3.67427%;">
+            <img src="assets/media/5b065120ff0ab8dfff652665724d9719.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBWxYd40P0wJX9Pl" style="left:4.14422%; top:40.71950%; width:89.69180%; height:37.22490%;">
+            <img src="assets/media/f1583386672f206e40bc2a264f267243.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBFmnGBmKcGbjHlk" style="left:0.00000%; top:61.07842%; width:8.39531%; height:16.86556%;">
+            <img src="assets/media/dd513769777d8f20408d4267b6e66287.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB6cvfBDmfZccJYd" style="left:91.60469%; top:61.07842%; width:8.39531%; height:16.86556%;">
+            <img src="assets/media/6c5718db08d084a75958950a2dcee77c.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB423xpGPBLqSk2G" style="left:14.55930%; top:57.46432%; width:37.61933%; height:24.03361%;">
+            <img src="assets/media/0c8fd17964dfcb837b12d15cc64ea2d5.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBf0gJWyQmCrpCCs" style="left:47.82138%; top:63.48797%; width:35.60029%; height:25.23817%;">
+            <img src="assets/media/761cf33b7fdceb92c94180da3f08150e.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBVwDZ9G9Q1t6yPM" style="left:0.00000%; top:75.47469%; width:100.00000%; height:13.25145%;">
+            <img src="assets/media/64ac5939d68c973e99a1315be5522ba1.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBlzKmkch1hW8ZpV" style="left:0.00000%; top:81.43776%; width:25.07980%; height:19.21494%;">
+            <img src="assets/media/8ca30f6be5a90110e8f7bfe67a4effa0.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBDgFpGxlM5nlHkS" style="left:66.63104%; top:81.43776%; width:33.36896%; height:19.21494%;">
+            <img src="assets/media/fad93c730bd4aa1303902ffd2a3d12a2.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBLcgNSzfwXlLw6r" style="left:16.57833%; top:91.01494%; width:10.52050%; height:3.67427%;">
+            <img src="assets/media/98d1c79a7341981f42e90e4d4626ee6b.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBhBNn2dgn4nzQj2" style="left:20.82870%; top:94.62905%; width:12.53953%; height:4.87884%;">
+            <img src="assets/media/d0defbe02f7b214b3bcfd370b1a38bdb.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBz0YWDyLgYdLbnT" style="left:56.21669%; top:92.21992%; width:14.66545%; height:3.67427%;">
+            <img src="assets/media/9a7c8a35554da35a9911c49a08a98e95.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBWlx4kXdgn9CB9B" style="left:70.77599%; top:89.81037%; width:8.39531%; height:3.67427%;">
+            <img src="assets/media/cdc15de613f421fa165fbf5d1a3820c4.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBD5rstFLrTHjl7f" style="left:79.06515%; top:93.42448%; width:6.37628%; height:2.46971%;">
+            <img src="assets/media/f7d67b3bde3b6fca69ad3c2e4691615b.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBljSqcm3cJfckT8" style="left:35.38799%; top:95.83361%; width:8.39531%; height:2.46971%;">
+            <img src="assets/media/33822859ccf880adf1a7084646e3c08a.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBy0S8XBRFXz55xb" style="left:20.80088%; top:34.37842%; width:22.26574%; height:1.88589%; font-family:'Ovo', serif; font-size:calc(2.7763 * var(--cqw)); font-style:normal; color:#f2cfaa; line-height:1.5000; letter-spacing:0.1499em; text-align:center; text-transform:uppercase;">
+            <div class="canva-text-inner" data-field="ceremonyDay">Sunday</div>
+          </div>
+          <div class="canva-el canva-text" id="LBVB5Q38KVMjnYjd" style="left:58.30088%; top:34.37842%; width:21.53294%; height:1.88589%; font-family:'Ovo', serif; font-size:calc(2.7763 * var(--cqw)); font-style:normal; color:#f2cfaa; line-height:1.5000; letter-spacing:0.1499em; text-align:center; text-transform:uppercase;">
+            <div class="canva-text-inner" data-field="ceremonyTime">3:00 pm</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PBg4tXww0cWwSQ1t (1366x2403) -->
+      <section class="canva-section" id="PBg4tXww0cWwSQ1t">
+        <!-- Full-viewport blurred/extended atmospheric backdrop for wide desktop screens -->
+        <div class="desktop-fullbleed-bg" style="background-image: url('assets/media/6c40668a87ef3c85425caa43aa3dc732.png');"></div>
+        <!-- 1:1 Aspect-Ratio Canva Stage (1366 x 2403) -->
+        <div class="canva-stage" style="--sec-w:1366; --sec-h:2403; aspect-ratio: 1366 / 2403;">
+          
+          <div class="canva-el canva-section-bg" id="LB8Yc8ClVPBqgMyY" style="left:0.00000%; top:0.00000%; width:100.00000%; height:101.05868%;">
+            <img src="assets/media/6c40668a87ef3c85425caa43aa3dc732.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBg0qP3Mzxq72LDy" style="left:0.00000%; top:0.02705%; width:43.78331%; height:43.31377%;">
+            <img src="assets/media/300a225428bb9a1a7f5654614fbee18f.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBY4Nnt2KfWpN52C" style="left:56.21669%; top:0.02705%; width:43.78331%; height:43.31377%;">
+            <img src="assets/media/9219a60e63f95b95a2671dddd5e942db.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB83Thr70hk31zWL" style="left:0.00000%; top:0.02705%; width:33.36896%; height:27.66750%;">
+            <img src="assets/media/3f634503b39a369ca5f8654dff927703.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB7zw0T6nVW24kD4" style="left:70.77599%; top:0.02705%; width:29.22401%; height:26.45943%;">
+            <img src="assets/media/71fbe7dde61ba50e2adfe823afb19dd1.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBFFCg510nRp34Zt" style="left:45.80234%; top:2.38285%; width:10.52050%; height:6.10154%;">
+            <img src="assets/media/78b161232478e24b4b60e4379fe6fc3e.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBNVYcCqYsqgKHJP" style="left:35.38799%; top:7.21556%; width:29.22401%; height:2.47690%;">
+            <img src="assets/media/60c5520c8be8d0cc8e97d67102a017b3.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBMMHxYXqs5BvfjT" style="left:19.70132%; top:10.38951%; width:59.30161%; height:6.87308%; font-family:'Anastasia Script', cursive; font-size:calc(10.1352 * var(--cqw)); font-style:normal; color:#f4d0b0; line-height:0.9930; letter-spacing:-0.0200em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner">Venue & Location</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LByhFm1cq7rVmJBc" style="left:31.24305%; top:16.82064%; width:37.51318%; height:2.47690%;">
+            <img src="assets/media/5e5cd34fd55883e885cb69292401594c.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB2d03G1ZMyvknKM" style="left:24.97365%; top:19.23720%; width:50.05344%; height:7.24927%;">
+            <img src="assets/media/85138b607280e498c4934c7283a86568.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBxFrDLGgkvWjhKt" style="left:47.82138%; top:26.42572%; width:4.35725%; height:2.47690%;">
+            <img src="assets/media/5211f07dc787bef21b1e2293f7574d5e.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBcBtCl0rLFYQP5S" style="left:24.00366%; top:28.58552%; width:50.69766%; height:6.30670%; font-family:'Times New Roman MT', serif; font-size:calc(5.1535 * var(--cqw)); font-style:normal; color:#f4d0b0; line-height:0.9764; letter-spacing:0.0200em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="venueName">The Windsong Estate<br/>Wedding Center</div>
+          </div>
+          <div class="canva-el canva-text" id="LBKkp1TqrqvKZZ6G" style="left:31.97218%; top:35.24053%; width:34.75988%; height:2.16979%; font-family:'Times New Roman MT', serif; font-size:calc(3.3186 * var(--cqw)); font-style:italic; color:#f4d0b0; line-height:1.1503; letter-spacing:0.0498em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="venueCity">Bangalore, Karnataka</div>
+          </div>
+          <div class="canva-el canva-layer-img" id="LBjy5n3HCm7r8CKQ" style="left:29.11786%; top:37.29963%; width:41.76428%; height:3.62464%;">
+            <img src="assets/media/249e513cf9e52b3317fa9910b2195b7a.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB9nJwpkLpntdy5Y" style="left:35.38799%; top:39.65585%; width:29.22401%; height:14.49854%;">
+            <img src="assets/media/83c505640283262160ec93215b068d93.png" alt="" draggable="false" />
+          </div>
+          <a id="venueMapLink" href="https://maps.google.com/?q=The+Windsong+Estate+Wedding+Center+Bangalore" target="_blank" rel="noopener noreferrer" class="canva-el canva-qr-link" id="LBNtMcW6ksljzPnH" style="left:43.67716%; top:43.28007%; width:12.64641%; height:6.10154%;" title="Open Venue in Google Maps">
+            <img id="qrImage" src="assets/media/cf471667d2c5e1978400dc8bbdcbb5d0.png" alt="Venue Location QR Code" loading="lazy" />
+          </a>
+          <div class="canva-el canva-layer-img" id="LBqZsmNCxKdyxzYs" style="left:0.00000%; top:36.09155%; width:25.07980%; height:24.10362%;">
+            <img src="assets/media/d6d00d07376a6886040721c9d6dfd6e3.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LBggwPR78k6h2Y0x" style="left:74.92020%; top:40.86392%; width:25.07980%; height:28.93633%;">
+            <img src="assets/media/6e531bb256f26b4a08bde7e69e900159.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB2HR2Ty886nvWQ8" style="left:0.00000%; top:67.32335%; width:33.36896%; height:33.70870%;">
+            <img src="assets/media/5f37028d681a08b2497623a8883f1eee.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB1tXvpZ6Jt9y0Hh" style="left:60.36164%; top:68.53142%; width:39.63836%; height:32.50062%;">
+            <img src="assets/media/3f7ca0411885d96394960052de15fdd5.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-layer-img" id="LB70SvxTKgQFCrvj" style="left:35.38799%; top:75.78069%; width:29.22401%; height:3.62464%;">
+            <img src="assets/media/82e7b9e31d05fb03816e8e93e71e93d4.png" alt="" draggable="false" />
+          </div>
+          <div class="canva-el canva-text" id="LBr8jpgTnmW2qQK5" style="left:29.98023%; top:79.77570%; width:38.74378%; height:5.91802%; font-family:'Times New Roman MT', serif; font-size:calc(3.0062 * var(--cqw)); font-style:italic; color:#f4d0b0; line-height:1.1544; letter-spacing:0.0498em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner" data-field="closingWish">We look forward to<br/>celebrating this special day<br/>with you!</div>
+          </div>
+          <div class="canva-el canva-text" id="LBGYldqlqQ8SLl5F" style="left:41.64275%; top:49.74032%; width:15.42020%; height:1.28215%; font-family:'Times New Roman MT', serif; font-size:calc(2.0172 * var(--cqw)); font-style:italic; color:#f4d0b0; line-height:1.1183; letter-spacing:0.0000em; text-align:center; text-transform:none;">
+            <div class="canva-text-inner">Scan for Location</div>
+          </div>
+        </div>
+      </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- SECRET OWNER CUSTOMIZER STUDIO (?edit=true)                         -->
+  <!-- =================================================================== -->
   <div class="customizer-modal hidden" id="customizerModal">
     <div class="customizer-panel">
       <div class="customizer-header">
         <h3>Owner Studio (?edit=true)</h3>
         <button id="closeCustomizer" class="close-btn" aria-label="Close">&times;</button>
       </div>
-      <p class="customizer-hint">Guests cannot see this panel. Edit any details below, then click <strong>Copy Guest
-          Share Link</strong> to share on WhatsApp, or <strong>Download HTML</strong> to host permanently.</p>
+      <p class="customizer-hint">Guests cannot see this panel. Edit any details below, then click <strong>Copy Guest Share Link</strong> to share on WhatsApp.</p>
       <form id="customizerForm" class="customizer-form">
         <div class="form-row">
           <div class="form-group">
@@ -647,7 +648,7 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Month & Year</label>
+            <label>Month &amp; Year</label>
             <input type="text" name="ceremonyMonthYear" value="MAY 2027" />
           </div>
           <div class="form-group">
@@ -665,8 +666,7 @@
         </div>
         <div class="form-group">
           <label>Google Maps Link (updates QR code automatically)</label>
-          <input type="url" name="mapUrl"
-            value="https://maps.google.com/?q=The+Windsong+Estate+Wedding+Center+Bangalore" />
+          <input type="url" name="mapUrl" value="https://maps.google.com/?q=The+Windsong+Estate+Wedding+Center+Bangalore" />
         </div>
         <div class="share-status hidden" id="shareStatus"></div>
         <div class="customizer-actions">
@@ -680,5 +680,4 @@
 
   <script src="script.js"></script>
 </body>
-
 </html>
