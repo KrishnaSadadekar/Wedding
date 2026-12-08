@@ -49,7 +49,7 @@ window.WEDDING_CONFIG = {
     headingScript: "Celebrations",
     subline: "LOVE • LAUGHTER • GOOD COMPANY",
 
-    // Left-column tilted scrapbook Polaroids (swap with your own photos anytime!)
+    // Left-column tilted scrapbook Polaroids (all ultra-sharp — swap with your own photos anytime!)
     polaroids: [
       {
         image: "assets/coastal/polaroid-magic.jpg",
@@ -72,6 +72,8 @@ window.WEDDING_CONFIG = {
     // Icons: "cocktail", "mehendi", "sangeet", "rings", "brunch"
     events: [
       {
+        dayKey: "16",
+        dayLabel: "Day 1 · 16 Feb",
         day: "16",
         monthYear: "FEB 2027",
         icon: "cocktail",
@@ -80,10 +82,13 @@ window.WEDDING_CONFIG = {
         time: "6:30 PM Onwards",
         venue: "The Ocean's Deck",
         dressCode: "Breezy Resort Chic",
+        startISO: "2027-02-16T18:30:00+05:30",
         startUTC: "20270216T130000Z",
         endUTC: "20270216T170000Z"
       },
       {
+        dayKey: "17",
+        dayLabel: "Day 2 · 17 Feb",
         day: "17",
         monthYear: "FEB 2027",
         icon: "mehendi",
@@ -92,10 +97,13 @@ window.WEDDING_CONFIG = {
         time: "12:00 PM Onwards",
         venue: "Garden Pavilion",
         dressCode: "Pastels & Florals",
+        startISO: "2027-02-17T12:00:00+05:30",
         startUTC: "20270217T063000Z",
         endUTC: "20270217T103000Z"
       },
       {
+        dayKey: "17",
+        dayLabel: "Day 2 · 17 Feb",
         day: "17",
         monthYear: "FEB 2027",
         icon: "sangeet",
@@ -104,10 +112,13 @@ window.WEDDING_CONFIG = {
         time: "7:30 PM Onwards",
         venue: "Ocean Pavilion",
         dressCode: "Indo-Western Glam",
+        startISO: "2027-02-17T19:30:00+05:30",
         startUTC: "20270217T140000Z",
         endUTC: "20270217T180000Z"
       },
       {
+        dayKey: "18",
+        dayLabel: "Day 3 · 18 Feb",
         day: "18",
         monthYear: "FEB 2027",
         icon: "rings",
@@ -116,10 +127,13 @@ window.WEDDING_CONFIG = {
         time: "5:30 PM Onwards",
         venue: "Beachfront Mandap",
         dressCode: "Traditional Elegance",
+        startISO: "2027-02-18T17:30:00+05:30",
         startUTC: "20270218T120000Z",
         endUTC: "20270218T163000Z"
       },
       {
+        dayKey: "19",
+        dayLabel: "Day 4 · 19 Feb",
         day: "19",
         monthYear: "FEB 2027",
         icon: "brunch",
@@ -128,6 +142,7 @@ window.WEDDING_CONFIG = {
         time: "11:00 AM Onwards",
         venue: "The Veranda",
         dressCode: "Whites & Coastal Linen",
+        startISO: "2027-02-19T11:00:00+05:30",
         startUTC: "20270219T053000Z",
         endUTC: "20270219T090000Z"
       }
@@ -180,13 +195,32 @@ window.WEDDING_CONFIG = {
       { image: "assets/coastal/polaroid-bonfire.jpg", caption: "Good Food, Good People" },
       { image: "assets/coastal/polaroid-coconut.jpg", caption: "Sun, Sea & Celebration" },
       { image: "assets/coastal/beach-dinner.jpg", caption: "Good People Make the Best Destination" },
-      { image: "assets/coastal/wedding-celebration.jpg", caption: "Grateful for the people who make life beautiful" }
+      { image: "assets/coastal/goa-palms.jpg", caption: "Grateful for the people who make life beautiful" }
     ]
   },
 
-  // 6. RSVP & INTERACTIVE FOOTER
+  // 6. INITIAL WARM WISHES FOR THE LIVE BLESSINGS WALL
+  initialWishes: [
+    {
+      name: "Aarav & Priya",
+      relation: "Friends from Pune",
+      message: "Counting down the days to Goa! Wishing you both a lifetime of ocean sunsets and laughter."
+    },
+    {
+      name: "Kaka & Kaku",
+      relation: "Family Blessings",
+      message: "May your new journey together always be filled with warmth, joy, and togetherness."
+    },
+    {
+      name: "Rohan & Sneha",
+      relation: "College Squad",
+      message: "Sangeet dance steps are ready — cannot wait to celebrate with you two by the sea!"
+    }
+  ],
+
+  // 7. RSVP & INTERACTIVE FOOTER
   rsvp: {
-    polaroidImage: "assets/coastal/wedding-celebration.jpg",
+    polaroidImage: "assets/coastal/goa-palms.jpg",
     polaroidCaption: "Grateful for the people who make life beautiful",
     thankYouLine: "THANK YOU FOR BEING A PART OF OUR STORY",
     heading: "PLEASE RSVP",
@@ -204,13 +238,13 @@ window.WEDDING_CONFIG = {
     calendarEndUTC: "20270219T090000Z"
   },
 
-  // 7. BACKGROUND MUSIC (Reuses assets/bg-music.mp4 already in this repo)
+  // 8. BACKGROUND MUSIC (Reuses assets/bg-music.mp4 already in this repo)
   music: {
     src: "assets/bg-music.mp4",
     volume: 0.42
   },
 
-  // 8. FULL-BLEED WIDESCREEN BACKDROP ARTWORK
+  // 9. FULL-BLEED WIDESCREEN BACKDROP ARTWORK
   assets: {
     heroMandapCouple: "assets/coastal/hero-mandap-couple.jpg",
     storyBg: "assets/coastal/story-bg.jpg",

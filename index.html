@@ -24,18 +24,65 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="gate-locked">
+  <!-- Living Ambient Petals & Golden Sun-Motes Canvas (60fps) -->
+  <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
   <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Dreamy White Cross-Fade Veil (Triggered on Hero "Click here") -->
+  <!-- Dreamy White Cross-Fade Veil -->
   <div class="dreamy-veil" id="dreamyVeil" aria-hidden="true"></div>
 
   <!-- Background Music Player -->
   <audio id="bgMusic" loop preload="metadata"></audio>
 
-  <!-- Floating Ambient Controls -->
+  <!-- ==================================================================== -->
+  <!-- CINEMATIC SILK CURTAIN OPENING GATE                                  -->
+  <!-- ==================================================================== -->
+  <div class="curtain-gate" id="curtainGate" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="silk-panel silk-panel-left" aria-hidden="true"></div>
+    <div class="silk-panel silk-panel-right" aria-hidden="true"></div>
+
+    <div class="gate-card">
+      <p class="gate-eyebrow" id="gateEyebrow">YOU ARE CORDIALLY INVITED TO THE WEDDING OF</p>
+
+      <div class="gate-seal-wrap">
+        <div class="gate-seal-orbit" aria-hidden="true"></div>
+        <div class="gate-seal">
+          <span id="gateMonogram">S&amp;M</span>
+        </div>
+      </div>
+
+      <h2 class="gate-names">
+        <span id="gatePartnerOne">SANKET</span>
+        <span class="gate-amp" id="gateConnector">and</span>
+        <span id="gatePartnerTwo">MEERA</span>
+      </h2>
+      <p class="gate-meta" id="gateMeta">16 – 19 FEBRUARY 2027 &middot; SOUTH GOA</p>
+
+      <button type="button" class="gate-open-btn" id="openGateBtn">
+        <span class="gate-btn-shimmer" aria-hidden="true"></span>
+        <span>Open the Invitation</span>
+      </button>
+      <button type="button" class="gate-mute-note" id="openGateSilentBtn">
+        Enter without music
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Ambient Controls (Top Right: Guided Tour, Music, Live Editor) -->
   <div class="floating-controls" aria-label="Invitation controls">
+    <button id="tourToggle" class="float-btn" type="button" title="Start / Pause Cinematic Guided Tour" aria-label="Toggle Guided Scroll Tour">
+      <svg class="icon-tour-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="7 5 19 12 7 19 7 5"></polygon>
+      </svg>
+      <svg class="icon-tour-pause hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+        <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+      </svg>
+    </button>
+
     <button id="musicToggle" class="float-btn" type="button" title="Play / Pause Music" aria-label="Toggle Background Music">
       <svg class="icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 18V5l12-2v13"></path>
@@ -48,6 +95,7 @@
         <path d="M12 4.5 21 3v10"></path>
       </svg>
     </button>
+
     <button id="customizeToggle" class="float-btn" type="button" title="Preview With Your Details" aria-label="Customize Placeholder Details">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 20h9"></path>
@@ -56,41 +104,59 @@
     </button>
   </div>
 
+  <!-- Floating Glass Section Pill Navigation (Appears smoothly on scroll) -->
+  <nav class="floating-nav" id="floatingNav" aria-label="Quick section navigation">
+    <a href="#cover" class="fnav-link active" data-section="cover">Home</a>
+    <a href="#story" class="fnav-link" data-section="story">Story</a>
+    <a href="#celebrations" class="fnav-link" data-section="celebrations">Events</a>
+    <a href="#destination" class="fnav-link" data-section="destination">Venue</a>
+    <a href="#rsvp" class="fnav-link" data-section="rsvp">RSVP</a>
+  </nav>
+
   <!-- Full-Bleed Edge-to-Edge Coastal Microsite -->
   <main class="site-flow" id="inviteCard">
 
     <!-- ================================================================== -->
-    <!-- SECTION 1: FULL-BLEED COASTAL MANDAP + BRIDE & GROOM HERO          -->
+    <!-- SECTION 1: ULTRA-SHARP FULL-BLEED BRIDE & GROOM MANDAP HERO        -->
     <!-- ================================================================== -->
     <header class="section-hero" id="cover">
-      <div class="hero-backdrop" id="heroBackdrop" role="img" aria-label="Bride and groom holding hands beneath a floral beachfront mandap overlooking turquoise sea"></div>
-      <div class="hero-top-glow" aria-hidden="true"></div>
+      <div class="hero-media-stage" aria-hidden="true">
+        <img
+          id="heroPhotoImg"
+          class="hero-photo"
+          src="assets/coastal/hero-mandap-couple.jpg"
+          alt="Bride and groom smiling hand-in-hand beneath a beachfront floral mandap overlooking the sea"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-side-scrim" aria-hidden="true"></div>
       <div class="hero-bottom-vignette" aria-hidden="true"></div>
 
       <div class="hero-inner">
-        <!-- Top Editorial Couple Lockup (Centered in the open luminous sky) -->
-        <div class="hero-header reveal">
-          <p class="hero-eyebrow" id="heroFamilies">With love &amp; blessings from both our families</p>
-          <h1 class="couple-title">
-            <span class="partner-name" id="partnerOne">SANKET</span>
-            <span class="partner-and" id="partnerConnector">and</span>
-            <span class="partner-name" id="partnerTwo">MEERA</span>
-          </h1>
-          <p class="hero-subtitle" id="heroSubtitle">A CELEBRATION OF LOVE BY THE SEA</p>
+        <!-- Left Floating Editorial Lockup (Clear of the Center Bride & Groom!) -->
+        <div class="hero-left-column">
+          <div class="hero-title-glass reveal">
+            <p class="hero-eyebrow" id="heroFamilies">With love &amp; blessings from both our families</p>
+            <h1 class="couple-title">
+              <span class="partner-name" id="partnerOne">SANKET</span>
+              <span class="partner-and" id="partnerConnector">and</span>
+              <span class="partner-name" id="partnerTwo">MEERA</span>
+            </h1>
+            <p class="hero-subtitle" id="heroSubtitle">A CELEBRATION OF LOVE BY THE SEA</p>
+
+            <div class="hero-divider" aria-hidden="true">
+              <span></span><i></i><span></span>
+            </div>
+
+            <p class="hero-quote-inline" id="heroQuote">Two souls, different paths — one timeless horizon by the sea.</p>
+          </div>
         </div>
 
-        <!-- Middle Area: Left Draped Quote Banner (Center kept 100% clear for Bride & Groom!) -->
-        <div class="hero-mid-row">
-          <aside class="draped-quote reveal" aria-label="Wedding quote">
-            <span class="draped-quote-line" aria-hidden="true"></span>
-            <p id="heroQuote">Two souls, different paths — one timeless horizon by the sea.</p>
-          </aside>
-        </div>
-
-        <!-- Bottom-Right Cluster: Live Serif Countdown + Circular "Click here" -->
+        <!-- Bottom-Right Cluster: Live Animated Countdown + Circular "Click here" -->
         <div class="hero-bottom-bar">
           <div class="hero-cta-cluster">
             <div class="countdown-box" aria-label="Countdown to the wedding">
+              <p class="countdown-kicker">COUNTING DOWN TO FOREVER</p>
               <div class="countdown-row" id="countdownRow">
                 <div class="cd-unit">
                   <span class="cd-num" id="cdDays">00</span>
@@ -114,13 +180,18 @@
               </div>
             </div>
 
-            <button class="click-here-btn" id="enterInviteBtn" type="button" aria-label="Enter wedding invitation">
+            <button class="click-here-btn" id="enterInviteBtn" type="button" aria-label="Explore wedding invitation">
               <span class="click-here-ring" aria-hidden="true"></span>
               <span class="click-here-text">Click<br />here</span>
             </button>
           </div>
         </div>
       </div>
+
+      <!-- Subtle Scroll Cue -->
+      <a href="#story" class="scroll-cue" aria-label="Scroll to Our Story">
+        <span class="scroll-cue-line"></span>
+      </a>
     </header>
 
     <!-- ================================================================== -->
@@ -143,7 +214,7 @@
           <!-- Populated from config.js -->
         </div>
 
-        <!-- 2x3 Coastal & Travel Fine-Line Icon Grid -->
+        <!-- 2x3 Coastal & Travel Fine-Line Icon Grid (Staggered Entrance) -->
         <div class="coastal-icon-grid reveal" id="coastalIconGrid" aria-label="Destination highlights">
           <!-- Populated from config.js -->
         </div>
@@ -153,7 +224,7 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 3: FULL-BLEED "THE Celebrations" SCRAPBOOK & TIMELINE      -->
+    <!-- SECTION 3: FULL-BLEED "THE Celebrations" DYNAMIC SCRAPBOOK         -->
     <!-- ================================================================== -->
     <section class="section-full section-celebrations" id="celebrations">
       <div class="section-bg celebrations-bg" id="celebrationsBg" aria-hidden="true"></div>
@@ -171,31 +242,44 @@
             <path d="M72 13 Q88 14 112 14" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
           </svg>
           <p class="tracked-subline" id="celSubline">LOVE • LAUGHTER • GOOD COMPANY</p>
+
+          <!-- Interactive Day Filter Pills -->
+          <div class="day-filter-bar" id="dayFilterBar" role="tablist" aria-label="Filter ceremonies by day">
+            <!-- Populated from config.js -->
+          </div>
         </header>
 
         <!-- Editorial Two-Column Scrapbook Spread -->
         <div class="celebrations-spread">
-          <!-- Left Column: Tilted Polaroid Scrapbook Cards -->
+          <!-- Left Column: Interactive 3D-Tilt Polaroid Scrapbook Cards -->
           <div class="polaroid-column" id="polaroidColumn">
             <!-- Populated from config.js -->
           </div>
 
-          <!-- Right Column: 5-Event Fine-Line Itinerary -->
-          <div class="timeline-column" id="timelineColumn">
-            <!-- Populated from config.js -->
+          <!-- Right Column: Scroll-Synced Animated Progress Timeline -->
+          <div class="timeline-wrapper">
+            <div class="timeline-rail" aria-hidden="true">
+              <div class="timeline-rail-fill" id="timelineRailFill"></div>
+            </div>
+            <div class="timeline-column" id="timelineColumn">
+              <!-- Populated from config.js -->
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: FULL-BLEED SUNSET BEACHSIDE DINNER + LOGISTICS BAR      -->
+    <!-- SECTION 4: FULL-BLEED PARALLAX SUNSET DINNER + LOGISTICS BAR       -->
     <!-- ================================================================== -->
     <section class="section-destination" id="destination">
-      <div class="destination-banner reveal">
-        <img id="bannerImage" src="assets/coastal/beach-dinner.jpg" alt="Sunset candlelit beachside wedding dinner table" />
+      <div class="destination-banner" id="destinationBanner">
+        <img id="bannerImage" class="banner-parallax-img" src="assets/coastal/beach-dinner.jpg" alt="Sunset candlelit beachside wedding dinner table" />
         <div class="banner-scrim" aria-hidden="true"></div>
-        <p class="banner-caption" id="bannerCaption">Good People Make the Best Destination</p>
+        <div class="banner-content reveal">
+          <p class="banner-caption" id="bannerCaption">Good People Make the Best Destination</p>
+          <p class="banner-sub-tag">BENAULIM BEACHFRONT &middot; SOUTH GOA</p>
+        </div>
       </div>
 
       <div class="utility-strip">
@@ -214,13 +298,13 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 5: FULL-BLEED ARCHED LANTERN RSVP & ACTION FOOTER          -->
+    <!-- SECTION 5: FULL-BLEED ARCHED LANTERN RSVP + BLESSINGS WALL         -->
     <!-- ================================================================== -->
     <footer class="section-full section-rsvp" id="rsvp">
       <div class="section-bg rsvp-bg" id="rsvpBg" aria-hidden="true"></div>
       <div class="section-container rsvp-inner">
-        <!-- Hanging Polaroid Note -->
-        <figure class="hanging-polaroid reveal" id="rsvpPolaroid" tabindex="0" role="button" aria-label="View photo in gallery">
+        <!-- Hanging Interactive 3D Polaroid Note -->
+        <figure class="hanging-polaroid tilt-card reveal" id="rsvpPolaroid" tabindex="0" role="button" aria-label="View photo in gallery">
           <span class="polaroid-pin" aria-hidden="true"></span>
           <div class="polaroid-frame">
             <img id="rsvpPolaroidImg" src="assets/coastal/goa-palms.jpg" alt="Sunset over Goa palms" />
@@ -276,6 +360,17 @@
           </button>
         </div>
 
+        <!-- Interactive Live Guest Blessings & Wishes Wall -->
+        <div class="wishes-section reveal">
+          <div class="wishes-head">
+            <p class="wishes-kicker">BLESSINGS &amp; WARM WISHES</p>
+            <button type="button" class="wish-add-btn" id="openWishBtn">+ Leave a Blessing</button>
+          </div>
+          <div class="wishes-grid" id="wishesGrid">
+            <!-- Populated dynamically from config.js + saved guest wishes -->
+          </div>
+        </div>
+
         <!-- Botanical Monogram Crest -->
         <div class="monogram-crest reveal">
           <div class="monogram-ring">
@@ -289,7 +384,7 @@
   </main>
 
   <!-- ==================================================================== -->
-  <!-- EDITORIAL MODALS (MAP, STAY, TRAVEL, GALLERY, RSVP, CALENDAR, EDIT)  -->
+  <!-- EDITORIAL MODALS (MAP, STAY, TRAVEL, GALLERY, RSVP, WISHES, EDIT)    -->
   <!-- ==================================================================== -->
   <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">

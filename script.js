@@ -1,16 +1,16 @@
 /**
  * ============================================================================
- * COASTAL WEDDING E-INVITATION — INTERACTIVE ENGINE
+ * COASTAL WEDDING E-INVITATION — DYNAMIC CINEMATIC INTERACTIVE ENGINE
  * ============================================================================
  */
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "coastal_wedding_overrides_v1";
+  const STORAGE_KEY = "coastal_wedding_overrides_v2";
+  const WISHES_KEY = "coastal_wedding_wishes_v1";
   const baseConfig = window.WEDDING_CONFIG;
   if (!baseConfig) return;
 
-  // Deep clone + apply optional local preview overrides
   function getActiveConfig() {
     const cfg = JSON.parse(JSON.stringify(baseConfig));
     try {
@@ -27,15 +27,23 @@
         }
         if (saved.weddingDateISO) cfg.weddingDateISO = saved.weddingDateISO;
         if (saved.whatsappNumber) cfg.rsvp.whatsappNumber = saved.whatsappNumber;
-        if (saved.mapsUrl) cfg.logistics.mapsUrl = saved.mapsUrl;
       }
-    } catch (_) {
-      // Ignore storage issues
-    }
+    } catch (_) {}
     return cfg;
   }
 
+  function getWishes() {
+    const base = baseConfig.initialWishes || [];
+    try {
+      const custom = JSON.parse(localStorage.getItem(WISHES_KEY) || "[]");
+      return Array.isArray(custom) ? [...custom, ...base] : base;
+    } catch (_) {
+      return base;
+    }
+  }
+
   let config = getActiveConfig();
+  let activeDayFilter = "all";
 
   // ==========================================================================
   // FINE-LINE EDITORIAL SVG ICON LIBRARY
@@ -111,11 +119,17 @@
   // ==========================================================================
   const $ = (id) => document.getElementById(id);
 
+  const curtainGate = $("curtainGate");
+  const openGateBtn = $("openGateBtn");
+  const openGateSilentBtn = $("openGateSilentBtn");
   const bgMusic = $("bgMusic");
   const musicToggle = $("musicToggle");
+  const tourToggle = $("tourToggle");
   const customizeToggle = $("customizeToggle");
   const dreamyVeil = $("dreamyVeil");
   const scrollProgress = $("scrollProgress");
+  const floatingNav = $("floatingNav");
+  const timelineRailFill = $("timelineRailFill");
   const modalBackdrop = $("modalBackdrop");
   const modalClose = $("modalClose");
   const modalKicker = $("modalKicker");
@@ -126,6 +140,118 @@
   let toastTimer = null;
   let countdownInterval = null;
   let galleryIndex = 0;
+  let lastSec = null;
+
+  // ==========================================================================
+  // 1. LIVING 60FPS AMBIENT PETAL & GOLDEN BOKEH CANVAS
+  // ==========================================================================
+  const canvas = $("petalCanvas");
+  const ctx = canvas.getContext("2d");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const particles = [];
+  let windShift = 0;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticle(burst = false, originX = null, originY = null) {
+    const isPetal = Math.random() < 0.62;
+    const colors = isPetal
+      ? ["rgba(222,126,138,0.58)", "rgba(238,182,178,0.62)", "rgba(186,78,94,0.45)", "rgba(244,210,196,0.58)"]
+      : ["rgba(232,196,134,0.55)", "rgba(255,238,198,0.6)", "rgba(218,174,110,0.45)"];
+    return {
+      isPetal,
+      x: originX !== null ? originX + (Math.random() - 0.5) * 80 : Math.random() * canvas.width,
+      y: originY !== null ? originY + (Math.random() - 0.5) * 40 : (burst ? -10 : Math.random() * canvas.height),
+      size: isPetal ? 5 + Math.random() * 6 : 2 + Math.random() * 3.5,
+      vx: burst ? (Math.random() - 0.5) * 4.2 : (Math.random() - 0.35) * 0.65,
+      vy: burst ? -2.2 - Math.random() * 3.2 : 0.42 + Math.random() * 0.78,
+      gravity: burst ? 0.065 : 0,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.035,
+      swayPhase: Math.random() * Math.PI * 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: burst ? 1 : Infinity,
+      burst
+    };
+  }
+
+  function initParticles() {
+    resizeCanvas();
+    particles.length = 0;
+    const count = window.innerWidth < 680 ? 22 : 38;
+    for (let i = 0; i < count; i++) {
+      particles.push(createParticle(false));
+    }
+  }
+
+  function burstPetals(x = window.innerWidth / 2, y = window.innerHeight * 0.42, count = 36) {
+    if (prefersReduced) return;
+    for (let i = 0; i < count; i++) {
+      particles.push(createParticle(true, x, y));
+    }
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.swayPhase += 0.022;
+      if (p.burst) {
+        p.vy += p.gravity;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.6;
+        p.y += p.vy;
+        p.life -= 0.0085;
+        if (p.life <= 0 || p.y > canvas.height + 40) {
+          particles.splice(i, 1);
+          continue;
+        }
+      } else {
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.45 + windShift * 0.35;
+        p.y += p.vy;
+        if (p.y > canvas.height + 20) {
+          p.y = -18;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x > canvas.width + 20) p.x = -16;
+        if (p.x < -20) p.x = canvas.width + 16;
+      }
+
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.globalAlpha = p.burst ? Math.max(0, p.life) : 0.85;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+
+      if (p.isPetal) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.54, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    windShift *= 0.96;
+    requestAnimationFrame(animateParticles);
+  }
+
+  if (!prefersReduced) {
+    initParticles();
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("mousemove", (e) => {
+      const norm = (e.clientX / window.innerWidth - 0.5) * 2;
+      windShift = norm * 0.9;
+    }, { passive: true });
+    requestAnimationFrame(animateParticles);
+  }
 
   // ==========================================================================
   // UTILITIES
@@ -143,6 +269,16 @@
     toastEl.classList.remove("hidden");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2800);
+  }
+
+  function daysUntil(isoStr) {
+    if (!isoStr) return "";
+    const diff = new Date(isoStr).getTime() - Date.now();
+    const d = Math.ceil(diff / 86400000);
+    if (d > 1) return `In ${d} days`;
+    if (d === 1) return "Tomorrow";
+    if (d === 0) return "Today!";
+    return "";
   }
 
   function buildGoogleCalUrl({ title, description, location, startUTC, endUTC }) {
@@ -186,13 +322,85 @@
   }
 
   // ==========================================================================
-  // HYDRATE PAGE FROM CONFIG
+  // 2. SILK CURTAIN OPENING GATE
   // ==========================================================================
+  function openCurtainGate(withMusic) {
+    if (!curtainGate || curtainGate.classList.contains("opening")) return;
+    curtainGate.classList.add("opening");
+    document.body.classList.remove("gate-locked");
+    burstPetals(window.innerWidth / 2, window.innerHeight * 0.45, 44);
+
+    if (withMusic) {
+      tryPlayMusic();
+    }
+
+    setTimeout(() => {
+      curtainGate.classList.add("gone");
+    }, 1250);
+  }
+
+  openGateBtn.addEventListener("click", () => openCurtainGate(true));
+  openGateSilentBtn.addEventListener("click", () => openCurtainGate(false));
+
+  // ==========================================================================
+  // 3. HYDRATE PAGE FROM CONFIG
+  // ==========================================================================
+  function renderWishes() {
+    const wishes = getWishes();
+    $("wishesGrid").innerHTML = wishes
+      .slice(0, 6)
+      .map(
+        (w) => `
+        <article class="wish-card">
+          <p class="wish-msg">&ldquo;${escapeHTML(w.message)}&rdquo;</p>
+          <p class="wish-author">${escapeHTML(w.name)}</p>
+          ${w.relation ? `<span class="wish-rel">${escapeHTML(w.relation)}</span>` : ""}
+        </article>`
+      )
+      .join("");
+  }
+
+  function renderDayFilters() {
+    const events = config.celebrations.events;
+    const seen = new Map();
+    events.forEach((ev) => {
+      if (!seen.has(ev.dayKey)) seen.set(ev.dayKey, ev.dayLabel);
+    });
+
+    const buttons = [
+      `<button type="button" class="day-pill ${activeDayFilter === "all" ? "active" : ""}" data-day="all">All Celebrations</button>`,
+      ...[...seen.entries()].map(
+        ([k, lbl]) =>
+          `<button type="button" class="day-pill ${activeDayFilter === k ? "active" : ""}" data-day="${escapeHTML(k)}">${escapeHTML(lbl)}</button>`
+      )
+    ];
+
+    $("dayFilterBar").innerHTML = buttons.join("");
+    $("dayFilterBar").querySelectorAll(".day-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDayFilter = btn.dataset.day;
+        $("dayFilterBar").querySelectorAll(".day-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".event-row").forEach((row) => {
+          const match = activeDayFilter === "all" || row.dataset.day === activeDayFilter;
+          row.classList.toggle("filtered-out", !match);
+        });
+        updateScrollDynamics();
+      });
+    });
+  }
+
   function renderInvitation() {
     const { couple, story, celebrations, banner, logistics, rsvp, assets, music } = config;
 
-    // Document title
     document.title = `${couple.partnerOne} & ${couple.partnerTwo} — ${couple.subtitle}`;
+
+    // Gate labels
+    $("gateMonogram").textContent = couple.monogram;
+    $("gatePartnerOne").textContent = couple.partnerOne;
+    $("gateConnector").textContent = couple.connector;
+    $("gatePartnerTwo").textContent = couple.partnerTwo;
+    $("gateMeta").textContent = `16 – 19 FEBRUARY 2027 · ${couple.destinationShort.toUpperCase()}`;
 
     // Hero
     $("heroFamilies").textContent = couple.familiesLine;
@@ -202,24 +410,14 @@
     $("heroSubtitle").textContent = couple.subtitle;
     $("heroQuote").textContent = couple.heroQuote;
 
-    if (assets?.heroMandapCouple) {
-      $("heroBackdrop").style.backgroundImage = `url('${assets.heroMandapCouple}')`;
-    }
-    if (assets?.storyBg) {
-      $("storyBg").style.backgroundImage = `url('${assets.storyBg}')`;
-    }
-    if (assets?.celebrationsBg) {
-      $("celebrationsBg").style.backgroundImage = `url('${assets.celebrationsBg}')`;
-    }
-    if (assets?.rsvpBg) {
-      $("rsvpBg").style.backgroundImage = `url('${assets.rsvpBg}')`;
-    }
+    if (assets?.heroMandapCouple) $("heroPhotoImg").src = assets.heroMandapCouple;
+    if (assets?.storyBg) $("storyBg").style.backgroundImage = `url('${assets.storyBg}')`;
+    if (assets?.celebrationsBg) $("celebrationsBg").style.backgroundImage = `url('${assets.celebrationsBg}')`;
+    if (assets?.rsvpBg) $("rsvpBg").style.backgroundImage = `url('${assets.rsvpBg}')`;
 
     // Story
     $("storyHeading").textContent = story.heading;
-    $("storyParagraphs").innerHTML = story.paragraphs
-      .map((p) => `<p>${escapeHTML(p)}</p>`)
-      .join("");
+    $("storyParagraphs").innerHTML = story.paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join("");
     $("coastalIconGrid").innerHTML = story.highlights
       .map(
         (h) => `
@@ -231,31 +429,33 @@
       .join("");
     $("destinationGreeting").textContent = couple.destinationGreeting;
 
-    // Celebrations Header
+    // Celebrations
     $("celKicker").textContent = celebrations.kicker;
     $("celPrefix").textContent = celebrations.headingPrefix;
     $("celScript").textContent = celebrations.headingScript;
     $("celSubline").textContent = celebrations.subline;
 
-    // Left Column: Polaroid Scrapbook
+    renderDayFilters();
+
     $("polaroidColumn").innerHTML = celebrations.polaroids
       .map((pol, idx) => {
         const galleryIdx = Math.min(idx + 1, logistics.gallery.length - 1);
         return `
-        <figure class="polaroid-card reveal" style="--tilt:${escapeHTML(pol.tilt || "-2deg")}" data-gallery-idx="${galleryIdx}" tabindex="0" role="button" aria-label="View ${escapeHTML(pol.caption)}">
+        <figure class="polaroid-card tilt-card reveal" style="--tilt:${escapeHTML(pol.tilt || "-2deg")}" data-gallery-idx="${galleryIdx}" data-depth="${(idx + 1) * 0.45}" tabindex="0" role="button" aria-label="View ${escapeHTML(pol.caption)}">
           <div class="polaroid-img-wrap">
             <img src="${escapeHTML(pol.image)}" alt="${escapeHTML(pol.caption)}" loading="lazy" />
+            <div class="polaroid-sheen" aria-hidden="true"></div>
           </div>
           <figcaption class="polaroid-caption">${escapeHTML(pol.caption)}</figcaption>
         </figure>`;
       })
       .join("");
 
-    // Right Column: 5-Event Timeline
     $("timelineColumn").innerHTML = celebrations.events
-      .map(
-        (ev, idx) => `
-        <article class="event-row reveal">
+      .map((ev, idx) => {
+        const badge = daysUntil(ev.startISO);
+        return `
+        <article class="event-row reveal" data-day="${escapeHTML(ev.dayKey)}">
           <div class="event-date">
             <span class="event-day">${escapeHTML(ev.day)}</span>
             <span class="event-month">${escapeHTML(ev.monthYear)}</span>
@@ -264,7 +464,10 @@
             ${EVENT_ICONS[ev.icon] || EVENT_ICONS.rings}
           </div>
           <div class="event-info">
-            <h3 class="event-title">${escapeHTML(ev.title)}</h3>
+            <div class="event-title-row">
+              <h3 class="event-title">${escapeHTML(ev.title)}</h3>
+              ${badge ? `<span class="event-days-away">${escapeHTML(badge)}</span>` : ""}
+            </div>
             <p class="event-tagline">${escapeHTML(ev.tagline)}</p>
             <p class="event-meta">${escapeHTML(ev.time)} &middot; ${escapeHTML(ev.venue)}</p>
             <div class="event-footer-row">
@@ -272,11 +475,11 @@
               <button type="button" class="event-cal-mini" data-event-cal="${idx}">+ Calendar</button>
             </div>
           </div>
-        </article>`
-      )
+        </article>`;
+      })
       .join("");
 
-    // Destination Banner & Signoff
+    // Destination Banner
     $("bannerImage").src = banner.image;
     $("bannerCaption").textContent = banner.caption;
     $("destinationSignoff").textContent = couple.destinationSignoff;
@@ -292,13 +495,14 @@
     $("directionsBtn").href = logistics.mapsUrl;
     $("monogramText").textContent = couple.monogram;
 
-    // Music source
+    renderWishes();
+
     if (music?.src && bgMusic.getAttribute("src") !== music.src) {
       bgMusic.src = music.src;
       bgMusic.volume = music.volume ?? 0.42;
     }
 
-    // Bind dynamic clicks
+    // Bind Polaroid Gallery clicks + 3D Magnetic Tilt
     document.querySelectorAll(".polaroid-card").forEach((card) => {
       const open = () => openGalleryModal(Number(card.dataset.galleryIdx) || 0);
       card.addEventListener("click", open);
@@ -310,6 +514,9 @@
       });
     });
 
+    bindTiltCards();
+
+    // Bind per-event calendar clicks
     document.querySelectorAll("[data-event-cal]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ev = config.celebrations.events[Number(btn.dataset.eventCal)];
@@ -328,10 +535,34 @@
 
     startCountdown();
     observeReveals();
+    updateScrollDynamics();
   }
 
   // ==========================================================================
-  // LIVE COUNTDOWN TIMER
+  // 4. INTERACTIVE 3D MAGNETIC POLAROID TILT
+  // ==========================================================================
+  function bindTiltCards() {
+    if (prefersReduced || window.innerWidth < 768) return;
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      const baseTilt = card.style.getPropertyValue("--tilt") || "0deg";
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 14;
+        const rotX = (0.5 - y) * 12;
+        card.style.setProperty("--mx", `${x * 100}%`);
+        card.style.setProperty("--my", `${y * 100}%`);
+        card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px) scale(1.03)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = `rotate(${baseTilt})`;
+      });
+    });
+  }
+
+  // ==========================================================================
+  // 5. LIVE COUNTDOWN TIMER (WITH SECOND-TICK MICRO-PULSE)
   // ==========================================================================
   function startCountdown() {
     clearInterval(countdownInterval);
@@ -347,7 +578,15 @@
       $("cdDays").textContent = String(days).padStart(2, "0");
       $("cdHours").textContent = String(hours).padStart(2, "0");
       $("cdMins").textContent = String(mins).padStart(2, "0");
-      $("cdSecs").textContent = String(secs).padStart(2, "0");
+
+      const secEl = $("cdSecs");
+      const secStr = String(secs).padStart(2, "0");
+      if (secStr !== lastSec) {
+        secEl.textContent = secStr;
+        secEl.classList.add("tick-pop");
+        setTimeout(() => secEl.classList.remove("tick-pop"), 220);
+        lastSec = secStr;
+      }
     }
 
     tick();
@@ -355,13 +594,146 @@
   }
 
   // ==========================================================================
-  // MUSIC CONTROLS
+  // 6. SCROLL-DRIVEN DYNAMICS: PROGRESS, TIMELINE RAIL, PARALLAX, FLOATING NAV
+  // ==========================================================================
+  const sectionIds = ["cover", "story", "celebrations", "destination", "rsvp"];
+  let scrollRaf = null;
+
+  function updateScrollDynamics() {
+    const sy = window.scrollY;
+    const vh = window.innerHeight;
+    const docH = document.documentElement.scrollHeight - vh;
+
+    // 1. Top progress hairline
+    const pct = docH > 0 ? Math.min(100, (sy / docH) * 100) : 0;
+    scrollProgress.style.width = `${pct}%`;
+
+    // 2. Floating bottom pill nav visibility + active tab
+    floatingNav.classList.toggle("visible", sy > vh * 0.45);
+    let currentSec = "cover";
+    sectionIds.forEach((id) => {
+      const el = $(id);
+      if (el && el.getBoundingClientRect().top <= vh * 0.42) {
+        currentSec = id;
+      }
+    });
+    floatingNav.querySelectorAll(".fnav-link").forEach((a) => {
+      a.classList.toggle("active", a.dataset.section === currentSec);
+    });
+
+    // 3. Scroll-synced Celebrations timeline progress rail + active ceremony node
+    const tlCol = $("timelineColumn");
+    if (tlCol && timelineRailFill) {
+      const rect = tlCol.getBoundingClientRect();
+      const triggerY = vh * 0.56;
+      const progress = Math.max(0, Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height)));
+      timelineRailFill.style.height = `${progress * 100}%`;
+
+      tlCol.querySelectorAll(".event-row:not(.filtered-out)").forEach((row) => {
+        const r = row.getBoundingClientRect();
+        const isActive = r.top <= triggerY && r.bottom >= triggerY * 0.45;
+        row.classList.toggle("is-active", isActive);
+      });
+    }
+
+    // 4. Subtle parallax on Destination sunset dinner banner
+    if (!prefersReduced) {
+      const bannerEl = $("destinationBanner");
+      const bannerImg = $("bannerImage");
+      if (bannerEl && bannerImg) {
+        const br = bannerEl.getBoundingClientRect();
+        if (br.top < vh && br.bottom > 0) {
+          const ratio = (vh - br.top) / (vh + br.height);
+          const shift = (ratio - 0.5) * 12;
+          bannerImg.style.transform = `translate3d(0, ${shift - 6}%, 0)`;
+        }
+      }
+    }
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        updateScrollDynamics();
+        scrollRaf = null;
+      });
+    },
+    { passive: true }
+  );
+
+  // Subtle Mouse Depth Parallax on Desktop Hero Photo
+  if (!prefersReduced) {
+    const heroStage = document.querySelector(".hero-media-stage");
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        if (window.scrollY > window.innerHeight || window.innerWidth < 900 || !heroStage) return;
+        const dx = (e.clientX / window.innerWidth - 0.5) * -14;
+        const dy = (e.clientY / window.innerHeight - 0.5) * -10;
+        heroStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      },
+      { passive: true }
+    );
+  }
+
+  // ==========================================================================
+  // 7. CINEMATIC GUIDED AUTO-TOUR (SMOOTH AUTO-SCROLL)
+  // ==========================================================================
+  let tourActive = false;
+  let tourRaf = null;
+
+  function setTourUI(active) {
+    tourToggle.classList.toggle("active", active);
+    tourToggle.querySelector(".icon-tour-play").classList.toggle("hidden", active);
+    tourToggle.querySelector(".icon-tour-pause").classList.toggle("hidden", !active);
+  }
+
+  function stopTour() {
+    tourActive = false;
+    if (tourRaf) cancelAnimationFrame(tourRaf);
+    tourRaf = null;
+    setTourUI(false);
+  }
+
+  function stepTour() {
+    if (!tourActive) return;
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= maxY - 2) {
+      stopTour();
+      return;
+    }
+    window.scrollBy(0, 1.35);
+    tourRaf = requestAnimationFrame(stepTour);
+  }
+
+  tourToggle.addEventListener("click", () => {
+    if (tourActive) {
+      stopTour();
+      showToast("Guided tour paused");
+    } else {
+      tourActive = true;
+      setTourUI(true);
+      tryPlayMusic();
+      showToast("Cinematic tour started — scroll anytime to pause");
+      tourRaf = requestAnimationFrame(stepTour);
+    }
+  });
+
+  // Immediately yield control if user manually scrolls or touches screen
+  ["wheel", "touchstart", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+      if (tourActive) stopTour();
+    }, { passive: true });
+  });
+
+  // ==========================================================================
+  // 8. MUSIC CONTROLS & HERO "CLICK HERE" TRANSITION
   // ==========================================================================
   function updateMusicIcon(isPlaying) {
-    const iconOn = musicToggle.querySelector(".icon-music-on");
-    const iconOff = musicToggle.querySelector(".icon-music-off");
-    iconOn.classList.toggle("hidden", !isPlaying);
-    iconOff.classList.toggle("hidden", isPlaying);
+    musicToggle.querySelector(".icon-music-on").classList.toggle("hidden", !isPlaying);
+    musicToggle.querySelector(".icon-music-off").classList.toggle("hidden", isPlaying);
     musicToggle.classList.toggle("playing", isPlaying);
   }
 
@@ -379,28 +751,24 @@
     }
   });
 
-  // Start showing "music off" icon until user taps to enable audio
   updateMusicIcon(false);
 
-  // ==========================================================================
-  // HERO "CLICK HERE" DREAMY CROSS-FADE TRANSITION
-  // ==========================================================================
-  $("enterInviteBtn").addEventListener("click", () => {
+  $("enterInviteBtn").addEventListener("click", (e) => {
+    burstPetals(e.clientX, e.clientY, 30);
     dreamyVeil.classList.add("active");
     tryPlayMusic();
 
     setTimeout(() => {
       $("story").scrollIntoView({ behavior: "instant", block: "start" });
-      requestAnimationFrame(() => {
-        dreamyVeil.classList.remove("active");
-      });
-    }, 440);
+      requestAnimationFrame(() => dreamyVeil.classList.remove("active"));
+    }, 420);
   });
 
   // ==========================================================================
-  // MODAL FRAMEWORK
+  // 9. MODALS (MAP, STAY, TRAVEL, GALLERY, RSVP, WISHES, CALENDAR, EDIT)
   // ==========================================================================
   function openModal({ kicker, title, html }) {
+    stopTour();
     modalKicker.textContent = kicker;
     modalTitle.textContent = title;
     modalBody.innerHTML = html;
@@ -428,7 +796,6 @@
     }
   });
 
-  // --- MAP MODAL ---
   function openMapModal() {
     const { venueName, venueAddress, mapsUrl, mapsEmbedUrl } = config.logistics;
     openModal({
@@ -447,7 +814,6 @@
     });
   }
 
-  // --- STAY MODAL ---
   function openStayModal() {
     const cards = config.logistics.stay
       .map(
@@ -468,7 +834,6 @@
     });
   }
 
-  // --- TRAVEL MODAL ---
   function openTravelModal() {
     const cards = config.logistics.travel
       .map(
@@ -486,7 +851,6 @@
     });
   }
 
-  // --- GALLERY LIGHTBOX MODAL ---
   function renderGalleryStage() {
     const items = config.logistics.gallery;
     const item = items[galleryIndex] || items[0];
@@ -546,7 +910,6 @@
     });
   }
 
-  // --- WHATSAPP RSVP MODAL ---
   function openRsvpModal() {
     let attendance = "Joyfully Attending";
 
@@ -617,13 +980,57 @@
 
       const phone = String(config.rsvp.whatsappNumber || "").replace(/[^\d]/g, "");
       const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
+      burstPetals(window.innerWidth / 2, window.innerHeight * 0.5, 42);
       window.open(waUrl, "_blank", "noopener,noreferrer");
       closeModal();
-      showToast("Opening WhatsApp with your RSVP");
+      showToast("Opening WhatsApp with your RSVP!");
     });
   }
 
-  // --- CALENDAR MODAL ---
+  function openWishModal() {
+    openModal({
+      kicker: "GUESTBOOK",
+      title: `Leave a Blessing for ${config.couple.partnerOne} & ${config.couple.partnerTwo}`,
+      html: `
+        <form class="editorial-form" id="wishForm">
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="wishName">Your Name</label>
+              <input id="wishName" type="text" placeholder="e.g., Priya & Family" required />
+            </div>
+            <div class="form-field">
+              <label for="wishRel">Relation (Optional)</label>
+              <input id="wishRel" type="text" placeholder="e.g., Childhood Friend" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="wishMsg">Your Warm Wish</label>
+            <textarea id="wishMsg" rows="3" placeholder="Wishing you a lifetime of love and seaside sunsets..." required></textarea>
+          </div>
+          <button type="submit" class="primary-btn">Post Blessing</button>
+        </form>
+      `
+    });
+
+    modalBody.querySelector("#wishForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        name: modalBody.querySelector("#wishName").value.trim(),
+        relation: modalBody.querySelector("#wishRel").value.trim() || "Wedding Guest",
+        message: modalBody.querySelector("#wishMsg").value.trim()
+      };
+      try {
+        const existing = JSON.parse(localStorage.getItem(WISHES_KEY) || "[]");
+        existing.unshift(entry);
+        localStorage.setItem(WISHES_KEY, JSON.stringify(existing.slice(0, 12)));
+      } catch (_) {}
+      renderWishes();
+      closeModal();
+      burstPetals(window.innerWidth / 2, window.innerHeight * 0.6, 36);
+      showToast("Your blessing has been added!");
+    });
+  }
+
   function openCalendarModal(eventData) {
     const ev = eventData || {
       title: config.rsvp.calendarTitle,
@@ -657,7 +1064,6 @@
     });
   }
 
-  // --- OWNER QUICK CUSTOMIZE MODAL ---
   function openCustomizeModal() {
     const dtVal = (config.weddingDateISO || "2027-02-18T17:30:00+05:30").slice(0, 16);
 
@@ -737,9 +1143,7 @@
     });
   }
 
-  // ==========================================================================
-  // BIND STATIC BUTTONS & SCROLL EFFECTS
-  // ==========================================================================
+  // Bind buttons
   document.querySelectorAll("[data-modal]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const type = btn.dataset.modal;
@@ -752,6 +1156,7 @@
 
   $("openRsvpBtn").addEventListener("click", openRsvpModal);
   $("openCalendarBtn").addEventListener("click", () => openCalendarModal());
+  $("openWishBtn").addEventListener("click", openWishModal);
   customizeToggle.addEventListener("click", openCustomizeModal);
 
   const rsvpPol = $("rsvpPolaroid");
@@ -764,18 +1169,7 @@
     }
   });
 
-  // Scroll Progress Bar
-  window.addEventListener(
-    "scroll",
-    () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
-      scrollProgress.style.width = `${pct}%`;
-    },
-    { passive: true }
-  );
-
-  // IntersectionObserver for smooth editorial reveal
+  // IntersectionObserver for smooth reveals
   function observeReveals() {
     const els = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
@@ -791,7 +1185,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     els.forEach((el) => io.observe(el));
   }
