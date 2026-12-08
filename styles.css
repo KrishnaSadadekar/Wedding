@@ -1,23 +1,20 @@
 /* ============================================================================
-   COASTAL LUXURY WEDDING E-INVITATION — EDITORIAL SCRAPBOOK STYLESHEET
+   COASTAL LUXURY WEDDING E-INVITATION — FULL-BLEED WIDESCREEN STYLESHEET
    ============================================================================ */
 
 :root {
-  --bg-outer: #2c211c;
-  --bg-outer-glow: #4a372f;
   --ivory: #faf4ec;
   --parchment: #f4eadb;
   --paper-deep: #ede0ce;
   --blush: #e4bdb6;
   --blush-soft: rgba(232, 189, 180, 0.32);
   --crimson: #9a3f4b;
-  --terracotta: #b86f5c;
   --bronze: #8e6c45;
-  --bronze-deep: #5e442b;
+  --bronze-deep: #553b25;
   --gold-soft: #c7a576;
   --sage: #5c705b;
   --ink: #3c2e24;
-  --muted: #776455;
+  --muted: #766253;
   --hairline: rgba(142, 108, 69, 0.24);
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -25,7 +22,6 @@
   --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hand: "Caveat", cursive;
 
-  --card-max: 760px;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -47,8 +43,7 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--ink);
-  background:
-    radial-gradient(ellipse at 50% 0%, var(--bg-outer-glow) 0%, var(--bg-outer) 58%, #1f1714 100%);
+  background: var(--ivory);
   min-height: 100vh;
   overflow-x: hidden;
   line-height: 1.6;
@@ -79,7 +74,7 @@ textarea {
   top: 0;
   left: 0;
   width: 0%;
-  height: 2.5px;
+  height: 3px;
   background: linear-gradient(90deg, var(--blush), var(--bronze), var(--gold-soft));
   z-index: 900;
   transition: width 0.1s linear;
@@ -104,8 +99,8 @@ textarea {
    ============================================================================ */
 .floating-controls {
   position: fixed;
-  top: 18px;
-  right: 18px;
+  top: 20px;
+  right: 20px;
   z-index: 700;
   display: flex;
   flex-direction: column;
@@ -113,11 +108,11 @@ textarea {
 }
 
 .float-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(142, 108, 69, 0.38);
-  background: rgba(250, 244, 236, 0.86);
+  background: rgba(250, 244, 236, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--bronze-deep);
@@ -151,254 +146,117 @@ textarea {
 }
 
 /* ============================================================================
-   CENTERED EDITORIAL CARD SHELL
+   FULL-BLEED SITE FLOW
    ============================================================================ */
-.invite-shell {
+.site-flow {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 28px 16px 48px;
+  overflow-x: hidden;
 }
 
-.invite-card {
+.section-full {
+  position: relative;
   width: 100%;
-  max-width: var(--card-max);
-  background: var(--ivory);
-  border-radius: 18px;
   overflow: hidden;
-  box-shadow:
-    0 32px 80px rgba(12, 7, 5, 0.55),
-    0 0 0 1px rgba(212, 182, 146, 0.28);
-  position: relative;
-}
-
-/* Subtle fine-paper tactile surface for interior sections */
-.section-paper {
-  position: relative;
   background-color: var(--ivory);
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 246, 0.85) 0%, rgba(244, 234, 219, 0.55) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
-  overflow: hidden;
 }
 
-/* ============================================================================
-   SHARED DECORATIVE LAYERS: SHEER BLUSH CURTAINS, FLORALS, LANTERNS
-   ============================================================================ */
-.curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 19%;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.curtain-left {
-  left: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(235, 196, 188, 0.72) 0%,
-      rgba(246, 223, 216, 0.56) 22%,
-      rgba(227, 179, 170, 0.36) 44%,
-      rgba(249, 234, 227, 0.28) 65%,
-      rgba(250, 244, 236, 0) 100%
-    );
-}
-
-.curtain-right {
-  right: 0;
-  background:
-    linear-gradient(
-      270deg,
-      rgba(235, 196, 188, 0.72) 0%,
-      rgba(246, 223, 216, 0.56) 22%,
-      rgba(227, 179, 170, 0.36) 44%,
-      rgba(249, 234, 227, 0.28) 65%,
-      rgba(250, 244, 236, 0) 100%
-    );
-}
-
-.curtain-soft {
-  width: 14%;
-  opacity: 0.78;
-}
-
-.floral-corner {
-  position: absolute;
-  pointer-events: none;
-  z-index: 3;
-  user-select: none;
-  filter: drop-shadow(0 8px 16px rgba(72, 34, 34, 0.14));
-}
-
-.floral-tl {
-  top: -6px;
-  left: -10px;
-  width: 34%;
-  max-width: 245px;
-  opacity: 0.96;
-}
-
-.floral-tr {
-  top: -6px;
-  right: -6px;
-  width: 22%;
-  max-width: 165px;
-  opacity: 0.96;
-}
-
-.floral-story-l,
-.floral-cel-l,
-.floral-rsvp-l {
-  top: -8px;
-  left: -12px;
-  width: 28%;
-  max-width: 205px;
-  opacity: 0.88;
-}
-
-.floral-story-r,
-.floral-cel-r,
-.floral-rsvp-r {
-  top: -8px;
-  right: -8px;
-  width: 18%;
-  max-width: 135px;
-  opacity: 0.88;
-}
-
-/* Gentle coastal breeze animations */
-@keyframes breezeSway {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  50% { transform: rotate(1.4deg) translateY(3px); }
-}
-
-@keyframes breezeSwayAlt {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  50% { transform: rotate(-1.6deg) translateY(2px); }
-}
-
-@keyframes lanternSwing {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(1.6deg); }
-}
-
-.sway-slow {
-  transform-origin: top left;
-  animation: breezeSway 7.5s ease-in-out infinite;
-}
-
-.sway-slow-alt {
-  transform-origin: top right;
-  animation: breezeSwayAlt 8.2s ease-in-out infinite;
-}
-
-.sway-lantern {
-  transform-origin: top center;
-  animation: lanternSwing 5.6s ease-in-out infinite;
-}
-
-.sway-lantern-alt {
-  transform-origin: top center;
-  animation: lanternSwing 6.4s ease-in-out infinite reverse;
-}
-
-/* ============================================================================
-   SECTION 1: COASTAL MANDAP HERO COVER
-   ============================================================================ */
-.section-hero {
-  position: relative;
-  min-height: 92svh;
-  max-height: 980px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #eadbc8;
-}
-
-.hero-ocean-bg {
+.section-bg {
   position: absolute;
   inset: 0;
-  background-image: url("assets/coastal/ocean-horizon.jpg");
   background-size: cover;
-  background-position: center 58%;
-  filter: saturate(1.06) brightness(1.03);
-  transform: scale(1.03);
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
   z-index: 0;
 }
 
-.hero-atmosphere {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(252, 245, 236, 0.90) 0%,
-      rgba(250, 240, 229, 0.72) 24%,
-      rgba(250, 236, 224, 0.14) 50%,
-      rgba(48, 30, 24, 0.22) 76%,
-      rgba(36, 22, 18, 0.62) 100%
-    );
+.section-container {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.rattan-lanterns {
+/* ============================================================================
+   SECTION 1: FULL-BLEED COASTAL MANDAP + BRIDE & GROOM HERO
+   ============================================================================ */
+.section-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f5ebdd;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/coastal/hero-mandap-couple.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.hero-top-glow {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 170px;
+  height: 36%;
+  background: linear-gradient(
+    180deg,
+    rgba(252, 246, 238, 0.72) 0%,
+    rgba(252, 246, 238, 0.36) 52%,
+    rgba(252, 246, 238, 0) 100%
+  );
   pointer-events: none;
-  z-index: 4;
+  z-index: 1;
 }
 
-.lantern {
+.hero-bottom-vignette {
   position: absolute;
-  top: -4px;
-  filter: drop-shadow(0 6px 14px rgba(155, 107, 59, 0.28));
-}
-
-.lantern-1 { left: 16%; width: 58px; }
-.lantern-2 { left: 25%; width: 44px; }
-.lantern-3 { right: 17%; width: 54px; }
-
-.palm-frond {
-  position: absolute;
-  top: 0;
-  width: 210px;
-  height: 210px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 22, 16, 0) 0%,
+    rgba(36, 22, 16, 0.32) 100%
+  );
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
 }
-
-.palm-hero-left { left: -12px; }
-.palm-hero-right { right: -12px; }
 
 .hero-inner {
   position: relative;
-  z-index: 6;
+  z-index: 5;
   flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 58px 34px 36px;
+  padding: clamp(28px, 4.5vh, 52px) clamp(24px, 5vw, 72px) clamp(24px, 4vh, 42px);
 }
 
 .hero-header {
   text-align: center;
-  max-width: 560px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
 .hero-eyebrow {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.98rem;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  margin-bottom: 10px;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  color: var(--bronze-deep);
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
 }
 
 .couple-title {
@@ -409,19 +267,20 @@ textarea {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 8px 16px;
-  line-height: 1.05;
+  gap: 8px 18px;
+  line-height: 1.02;
 }
 
 .partner-name {
-  font-size: clamp(2.25rem, 6.2vw, 3.65rem);
-  letter-spacing: 0.14em;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(255, 250, 244, 0.7);
 }
 
 .partner-and {
   font-family: var(--font-script);
-  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
   color: var(--crimson);
   font-weight: 400;
   letter-spacing: 0;
@@ -429,137 +288,81 @@ textarea {
 }
 
 .hero-subtitle {
-  margin-top: 12px;
+  margin-top: 10px;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: clamp(0.68rem, 0.95vw, 0.82rem);
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--bronze-deep);
 }
 
-/* Mandap Arch + Left Draped Quote Stage */
-.hero-mandap-stage {
-  position: relative;
+/* Mid-Left Draped Quote Banner — positioned safely off to the left of the bride & groom */
+.hero-mid-row {
   flex: 1;
-  min-height: 320px;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  margin: 12px -18px -10px;
-}
-
-.mandap-arch-img {
-  width: 92%;
-  max-width: 620px;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 28px rgba(48, 22, 22, 0.24));
-  pointer-events: none;
-  user-select: none;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 18px 0;
 }
 
 .draped-quote {
-  position: absolute;
-  left: 22px;
-  top: 26%;
-  max-width: 175px;
-  padding: 18px 16px 20px;
+  max-width: 220px;
+  margin-left: clamp(12px, 5vw, 84px);
+  padding: 20px 18px 24px;
   background: linear-gradient(
     180deg,
-    rgba(250, 244, 236, 0.88) 0%,
-    rgba(246, 234, 223, 0.78) 84%,
-    rgba(246, 234, 223, 0) 100%
+    rgba(252, 246, 239, 0.88) 0%,
+    rgba(247, 235, 224, 0.78) 82%,
+    rgba(247, 235, 224, 0.08) 100%
   );
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border-top: 1.5px solid rgba(142, 108, 69, 0.38);
-  border-radius: 3px 3px 22px 22px;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  border-top: 1.5px solid rgba(142, 108, 69, 0.42);
+  border-radius: 3px 3px 26px 26px;
   text-align: center;
-  box-shadow: 0 12px 28px rgba(46, 28, 20, 0.12);
+  box-shadow: 0 14px 32px rgba(46, 28, 20, 0.12);
 }
 
 .draped-quote-line {
   display: block;
-  width: 24px;
+  width: 28px;
   height: 1px;
   background: var(--bronze);
   margin: 0 auto 10px;
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
 .draped-quote p {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.94rem;
+  font-size: 1.02rem;
   line-height: 1.48;
   color: var(--bronze-deep);
 }
 
-/* Hero Bottom Bar: Circular "Click here" + Serif Countdown */
+/* Bottom-Right Cluster: Live Serif Countdown + Circular "Click here" */
 .hero-bottom-bar {
-  position: relative;
-  z-index: 8;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 14px;
+  justify-content: flex-end;
+  padding-right: clamp(0px, 2vw, 24px);
 }
 
-.click-here-btn {
-  position: relative;
-  width: 86px;
-  height: 86px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: 1.2px solid rgba(255, 248, 238, 0.9);
-  background: rgba(54, 34, 24, 0.56);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #fffaf3;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 26px rgba(24, 14, 10, 0.32);
-  transition: transform 0.3s var(--ease-editorial), background 0.3s ease;
-}
-
-.click-here-ring {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 248, 238, 0.52);
-  animation: gentleRipple 3s ease-out infinite;
-}
-
-@keyframes gentleRipple {
-  0% { transform: scale(0.96); opacity: 0.75; }
-  100% { transform: scale(1.18); opacity: 0; }
-}
-
-.click-here-text {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.15;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 4px rgba(20, 10, 6, 0.45);
-}
-
-.click-here-btn:hover {
-  transform: scale(1.06);
-  background: rgba(94, 52, 42, 0.76);
+.hero-cta-cluster {
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
 .countdown-box {
-  margin-left: auto;
-  text-align: right;
-  padding: 12px 18px 10px;
-  border-radius: 12px;
-  background: rgba(34, 20, 16, 0.34);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 245, 232, 0.22);
+  padding: 14px 22px 12px;
+  border-radius: 14px;
+  background: rgba(42, 26, 19, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 246, 235, 0.34);
+  box-shadow: 0 12px 28px rgba(20, 12, 8, 0.26);
 }
 
 .countdown-row {
@@ -573,76 +376,125 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 46px;
+  min-width: 50px;
 }
 
 .cd-num {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(1.75rem, 4.4vw, 2.5rem);
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
   line-height: 1;
   letter-spacing: 0.04em;
 }
 
 .cd-lbl {
-  margin-top: 4px;
-  font-size: 0.56rem;
+  margin-top: 5px;
+  font-size: 0.58rem;
   font-weight: 500;
   letter-spacing: 0.2em;
-  opacity: 0.82;
+  opacity: 0.85;
 }
 
 .cd-sep {
   font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 3.6vw, 2rem);
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
   line-height: 1;
-  opacity: 0.62;
+  opacity: 0.65;
   padding-top: 2px;
 }
 
-/* ============================================================================
-   SECTION 2: OUR STORY & 2x3 COASTAL ICONS
-   ============================================================================ */
-.section-inner {
+.click-here-btn {
   position: relative;
-  z-index: 5;
-  padding: 74px 48px;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.25px solid rgba(255, 248, 238, 0.92);
+  background: rgba(54, 34, 24, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fffaf3;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(24, 14, 10, 0.32);
+  transition: transform 0.3s var(--ease-editorial), background 0.3s ease;
+}
+
+.click-here-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 238, 0.56);
+  animation: gentleRipple 3s ease-out infinite;
+}
+
+@keyframes gentleRipple {
+  0% { transform: scale(0.96); opacity: 0.78; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+.click-here-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 4px rgba(20, 10, 6, 0.45);
+}
+
+.click-here-btn:hover {
+  transform: scale(1.06);
+  background: rgba(124, 52, 62, 0.82);
+}
+
+/* ============================================================================
+   SECTION 2: FULL-BLEED "OUR STORY" + COASTAL UMBRELLA & ICONS
+   ============================================================================ */
+.section-story {
+  min-height: 86svh;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--hairline);
+}
+
+.story-bg {
+  background-image: url("assets/coastal/story-bg.jpg");
+  background-position: center bottom;
 }
 
 .story-inner {
-  max-width: 560px;
-  margin: 0 auto;
+  max-width: 640px;
   text-align: center;
-  padding-top: 82px;
-  padding-bottom: 66px;
+  padding: clamp(72px, 10vh, 118px) clamp(24px, 4vw, 48px);
 }
 
 .ornament-mini {
   color: var(--bronze);
-  width: 84px;
+  width: 88px;
   margin: 0 auto 14px;
 }
 
 .script-heading {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.85rem, 7.2vw, 4rem);
+  font-size: clamp(3.1rem, 5.4vw, 4.5rem);
   color: var(--bronze-deep);
   line-height: 1.15;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .story-copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 38px;
+  gap: 16px;
+  margin-bottom: 42px;
 }
 
 .story-copy p {
   font-family: var(--font-serif);
-  font-size: 1.14rem;
-  line-height: 1.75;
+  font-size: clamp(1.12rem, 1.45vw, 1.3rem);
+  line-height: 1.78;
   color: var(--ink);
   font-weight: 400;
 }
@@ -651,19 +503,21 @@ textarea {
 .coastal-icon-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px 18px;
-  max-width: 420px;
-  margin: 0 auto 44px;
-  padding: 26px 20px;
+  gap: 28px 24px;
+  max-width: 470px;
+  margin: 0 auto 40px;
+  padding: 28px 20px;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
+  background: rgba(250, 244, 236, 0.56);
+  border-radius: 6px;
 }
 
 .coastal-icon-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   color: var(--bronze-deep);
   transition: transform 0.25s var(--ease-editorial);
 }
@@ -673,72 +527,55 @@ textarea {
 }
 
 .coastal-icon-item svg {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   stroke: var(--bronze);
 }
 
 .coastal-icon-item span {
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.story-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.umbrella-art {
-  width: 112px;
-  color: var(--bronze);
-}
-
 .story-signoff {
   font-family: var(--font-script);
-  font-size: 2rem;
+  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
   color: var(--crimson);
 }
 
 /* ============================================================================
-   SECTION 3: "THE Celebrations" EDITORIAL SCRAPBOOK & TIMELINE
+   SECTION 3: FULL-BLEED "THE Celebrations" SCRAPBOOK & TIMELINE
    ============================================================================ */
 .section-celebrations {
   border-top: 1px solid var(--hairline);
 }
 
-.palm-wash {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.palm-wash-left {
-  top: 40px;
-  left: -20px;
-  width: 240px;
+.celebrations-bg {
+  background-image: url("assets/coastal/celebrations-bg.jpg");
+  background-position: center top;
+  background-size: cover;
 }
 
 .celebrations-inner {
-  padding: 76px 38px 80px;
+  max-width: 1080px;
+  padding: clamp(76px, 9vh, 114px) clamp(24px, 6vw, 88px);
 }
 
 .celebrations-header {
   text-align: center;
-  margin-bottom: 46px;
+  margin-bottom: 54px;
 }
 
 .tracked-kicker {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .celebrations-title-lockup {
@@ -750,39 +587,39 @@ textarea {
 
 .cel-the {
   font-family: var(--font-serif);
-  font-size: 0.92rem;
-  letter-spacing: 0.34em;
+  font-size: 1rem;
+  letter-spacing: 0.38em;
   color: var(--bronze);
-  margin-bottom: -8px;
+  margin-bottom: -10px;
 }
 
 .cel-script {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(3.3rem, 8.5vw, 4.7rem);
+  font-size: clamp(3.6rem, 6.4vw, 5.4rem);
   color: var(--bronze-deep);
   line-height: 1.15;
 }
 
 .heart-flourish {
-  width: 120px;
-  margin: 4px auto 12px;
+  width: 132px;
+  margin: 6px auto 14px;
   color: var(--crimson);
 }
 
 .tracked-subline {
-  font-size: 0.67rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--bronze);
 }
 
-/* Two-column Editorial Spread */
+/* Two-Column Editorial Magazine Spread */
 .celebrations-spread {
   display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
-  gap: 32px;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: clamp(32px, 5vw, 68px);
   align-items: start;
 }
 
@@ -790,45 +627,47 @@ textarea {
 .polaroid-column {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding-top: 8px;
+  gap: 34px;
+  padding-top: 10px;
 }
 
 .polaroid-card {
   position: relative;
   background: #fffdf9;
-  padding: 11px 11px 18px;
+  padding: 13px 13px 20px;
   border-radius: 3px;
+  max-width: 310px;
+  margin: 0 auto;
+  width: 100%;
   box-shadow:
-    0 12px 28px rgba(56, 38, 26, 0.14),
+    0 14px 32px rgba(56, 38, 26, 0.14),
     0 2px 6px rgba(56, 38, 26, 0.08);
   transform: rotate(var(--tilt, -2deg));
   cursor: pointer;
   transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
 }
 
-/* Soft translucent washi tape on top */
 .polaroid-card::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -11px;
   left: 50%;
   transform: translateX(-50%) rotate(-1.5deg);
-  width: 62px;
-  height: 19px;
-  background: rgba(228, 189, 182, 0.52);
+  width: 68px;
+  height: 20px;
+  background: rgba(228, 189, 182, 0.56);
   border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow: 0 2px 5px rgba(56, 38, 26, 0.08);
 }
 
 .polaroid-card:hover {
-  transform: rotate(0deg) translateY(-4px) scale(1.02);
-  box-shadow: 0 20px 36px rgba(56, 38, 26, 0.2);
+  transform: rotate(0deg) translateY(-5px) scale(1.02);
+  box-shadow: 0 22px 42px rgba(56, 38, 26, 0.2);
   z-index: 4;
 }
 
 .polaroid-img-wrap {
-  aspect-ratio: 4 / 4.15;
+  aspect-ratio: 4 / 3.9;
   overflow: hidden;
   background: var(--paper-deep);
 }
@@ -837,7 +676,7 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.02) sepia(0.08) saturate(1.04);
+  filter: contrast(1.02) sepia(0.06) saturate(1.04);
   transition: transform 0.6s var(--ease-editorial);
 }
 
@@ -846,10 +685,10 @@ textarea {
 }
 
 .polaroid-caption {
-  margin-top: 11px;
+  margin-top: 12px;
   text-align: center;
   font-family: var(--font-hand);
-  font-size: 1.15rem;
+  font-size: 1.24rem;
   line-height: 1.25;
   color: var(--bronze-deep);
 }
@@ -858,23 +697,25 @@ textarea {
 .timeline-column {
   display: flex;
   flex-direction: column;
-  gap: 0;
   border-left: 1px solid var(--hairline);
-  padding-left: 24px;
+  padding-left: 32px;
+  background: rgba(250, 244, 236, 0.54);
+  border-radius: 0 12px 12px 0;
+  padding-right: 16px;
 }
 
 .event-row {
   display: grid;
-  grid-template-columns: 64px 40px 1fr;
-  gap: 12px;
+  grid-template-columns: 76px 46px 1fr;
+  gap: 16px;
   align-items: start;
-  padding: 18px 0;
-  border-bottom: 1px solid rgba(142, 108, 69, 0.15);
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(142, 108, 69, 0.16);
   position: relative;
 }
 
 .event-row:first-child {
-  padding-top: 4px;
+  padding-top: 8px;
 }
 
 .event-row:last-child {
@@ -884,17 +725,17 @@ textarea {
 .event-row::before {
   content: "";
   position: absolute;
-  left: -28px;
-  top: 26px;
-  width: 7px;
-  height: 7px;
+  left: -36px;
+  top: 30px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--ivory);
   border: 1.5px solid var(--bronze);
 }
 
 .event-row:first-child::before {
-  top: 12px;
+  top: 16px;
 }
 
 .event-date {
@@ -905,32 +746,32 @@ textarea {
 .event-day {
   display: block;
   font-family: var(--font-serif);
-  font-size: 2.05rem;
+  font-size: 2.4rem;
   font-weight: 400;
   color: var(--bronze-deep);
 }
 
 .event-month {
   display: block;
-  margin-top: 3px;
-  font-size: 0.58rem;
+  margin-top: 4px;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   color: var(--muted);
 }
 
 .event-icon-box {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   color: var(--bronze);
-  padding-top: 2px;
+  padding-top: 4px;
 }
 
 .event-icon-box svg {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
 }
 
 .event-info {
@@ -939,9 +780,9 @@ textarea {
 
 .event-title {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.32rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   color: var(--bronze-deep);
   line-height: 1.2;
 }
@@ -949,42 +790,42 @@ textarea {
 .event-tagline {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.98rem;
+  font-size: 1.06rem;
   color: var(--crimson);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .event-meta {
-  margin-top: 5px;
-  font-size: 0.72rem;
+  margin-top: 6px;
+  font-size: 0.78rem;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
 
 .event-footer-row {
-  margin-top: 7px;
+  margin-top: 9px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .event-dress {
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--bronze-deep);
-  background: rgba(228, 189, 182, 0.28);
-  padding: 2px 8px;
+  background: rgba(228, 189, 182, 0.34);
+  padding: 3px 10px;
   border-radius: 999px;
 }
 
 .event-cal-mini {
   background: none;
   border: none;
-  font-size: 0.63rem;
+  font-size: 0.65rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--bronze);
   cursor: pointer;
@@ -999,15 +840,17 @@ textarea {
 }
 
 /* ============================================================================
-   SECTION 4: DESTINATION BANNER & UTILITY BAR (MAP • STAY • TRAVEL • GALLERY)
+   SECTION 4: FULL-BLEED SUNSET BEACHSIDE DINNER + LOGISTICS BAR
    ============================================================================ */
 .section-destination {
   position: relative;
+  width: 100%;
 }
 
 .destination-banner {
   position: relative;
-  aspect-ratio: 16 / 9.2;
+  width: 100%;
+  height: clamp(320px, 50vw, 660px);
   overflow: hidden;
   background: #2f231e;
 }
@@ -1017,7 +860,6 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center 62%;
-  filter: brightness(0.92) saturate(1.06);
 }
 
 .banner-scrim {
@@ -1025,47 +867,49 @@ textarea {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(35, 22, 18, 0.44) 0%,
-    rgba(35, 22, 18, 0.14) 55%,
-    rgba(35, 22, 18, 0.34) 100%
+    rgba(35, 22, 18, 0.38) 0%,
+    rgba(35, 22, 18, 0.06) 45%,
+    rgba(35, 22, 18, 0.22) 100%
   );
 }
 
 .banner-caption {
   position: absolute;
-  top: 22px;
+  top: clamp(24px, 5vw, 56px);
   left: 24px;
   right: 24px;
   text-align: center;
   font-family: var(--font-script);
-  font-size: clamp(1.9rem, 5.2vw, 2.85rem);
+  font-size: clamp(2.1rem, 4.8vw, 3.8rem);
   color: #fff9f2;
-  text-shadow: 0 3px 18px rgba(20, 11, 8, 0.48);
+  text-shadow: 0 3px 22px rgba(24, 12, 8, 0.5);
   line-height: 1.15;
 }
 
 .utility-strip {
-  padding: 36px 24px 40px;
+  width: 100%;
+  background: var(--ivory);
+  padding: 44px 24px 46px;
   text-align: center;
   border-bottom: 1px solid var(--hairline);
 }
 
 .utility-nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 10px 18px;
-  margin-bottom: 22px;
+  gap: clamp(10px, 2.2vw, 26px);
+  margin-bottom: 24px;
 }
 
 .utility-link {
   background: none;
   border: none;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: clamp(0.72rem, 1vw, 0.86rem);
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   color: var(--bronze-deep);
   cursor: pointer;
   padding: 6px 4px;
@@ -1096,53 +940,46 @@ textarea {
 
 .utility-dot {
   color: var(--gold-soft);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
 }
 
 .see-you-signoff {
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 4vw, 2rem);
-  letter-spacing: 0.22em;
+  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+  letter-spacing: 0.24em;
   color: var(--bronze-deep);
   font-weight: 500;
 }
 
 /* ============================================================================
-   SECTION 5: RSVP & INTERACTIVE FOOTER
+   SECTION 5: FULL-BLEED ARCHED LANTERN RSVP & ACTION FOOTER
    ============================================================================ */
 .section-rsvp {
-  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: center;
 }
 
-.rsvp-lanterns {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 145px;
-  pointer-events: none;
-  z-index: 4;
+.rsvp-bg {
+  background-image: url("assets/coastal/rsvp-bg.jpg");
+  background-position: center top;
+  background-size: cover;
 }
-
-.lantern-rsvp-1 { left: 19%; width: 48px; }
-.lantern-rsvp-2 { right: 19%; width: 46px; }
 
 .rsvp-inner {
-  max-width: 540px;
-  margin: 0 auto;
+  max-width: 620px;
   text-align: center;
-  padding-top: 76px;
-  padding-bottom: 62px;
+  padding: clamp(140px, 20vh, 210px) 24px 72px;
 }
 
 .hanging-polaroid {
   position: relative;
-  width: 215px;
-  margin: 0 auto 32px;
+  width: 230px;
+  margin: 0 auto 34px;
   background: #fffdf9;
   padding: 10px 10px 16px;
   border-radius: 3px;
-  box-shadow: 0 14px 30px rgba(56, 38, 26, 0.15);
+  box-shadow: 0 16px 34px rgba(56, 38, 26, 0.16);
   transform: rotate(-2.4deg);
   cursor: pointer;
   transition: transform 0.35s var(--ease-editorial);
@@ -1179,59 +1016,59 @@ textarea {
 .hanging-polaroid figcaption {
   margin-top: 10px;
   font-family: var(--font-hand);
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   line-height: 1.25;
   color: var(--bronze-deep);
 }
 
 .palm-motif {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   margin: 0 auto 12px;
   color: var(--sage);
 }
 
 .rsvp-couple {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
-  letter-spacing: 0.22em;
+  font-size: 1.45rem;
+  letter-spacing: 0.24em;
   color: var(--bronze-deep);
   margin-bottom: 6px;
 }
 
 .rsvp-thankyou {
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   color: var(--muted);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .rsvp-heading {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.4rem, 6.5vw, 3.35rem);
-  letter-spacing: 0.16em;
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  letter-spacing: 0.18em;
   color: var(--bronze-deep);
   line-height: 1.08;
   margin-bottom: 12px;
 }
 
 .rsvp-subline {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: var(--muted);
-  max-width: 390px;
+  max-width: 440px;
   margin: 0 auto 8px;
 }
 
 .rsvp-deadline {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1rem;
+  font-size: 1.08rem;
   color: var(--crimson);
-  margin-bottom: 34px;
+  margin-bottom: 36px;
 }
 
 /* Three Circular Fine-Line Action Buttons */
@@ -1239,8 +1076,8 @@ textarea {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 28px;
-  margin-bottom: 48px;
+  gap: 36px;
+  margin-bottom: 52px;
 }
 
 .circle-action {
@@ -1251,31 +1088,32 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   cursor: pointer;
-  width: 108px;
+  width: 118px;
   transition: transform 0.28s var(--ease-editorial);
 }
 
 .circle-icon {
-  width: 66px;
-  height: 66px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
-  border: 1.15px solid var(--bronze);
-  background: rgba(255, 252, 247, 0.72);
+  border: 1.2px solid var(--bronze);
+  background: rgba(255, 252, 247, 0.84);
   display: grid;
   place-items: center;
   color: var(--bronze-deep);
+  box-shadow: 0 8px 20px rgba(85, 59, 37, 0.08);
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .circle-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 25px;
+  height: 25px;
 }
 
 .circle-label {
-  font-size: 0.63rem;
+  font-size: 0.65rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   line-height: 1.45;
@@ -1291,12 +1129,12 @@ textarea {
   background: var(--bronze-deep);
   border-color: var(--bronze-deep);
   color: #fffaf3;
-  box-shadow: 0 12px 24px rgba(94, 68, 43, 0.22);
+  box-shadow: 0 14px 28px rgba(85, 59, 37, 0.22);
 }
 
 /* Bottom Monogram Crest */
 .monogram-crest {
-  padding-top: 28px;
+  padding-top: 30px;
   border-top: 1px solid var(--hairline);
   display: flex;
   flex-direction: column;
@@ -1305,22 +1143,22 @@ textarea {
 }
 
 .monogram-ring {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   border: 1px solid var(--gold-soft);
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.24rem;
   letter-spacing: 0.08em;
   color: var(--bronze-deep);
-  background: rgba(255, 253, 248, 0.65);
+  background: rgba(255, 253, 248, 0.78);
 }
 
 .crest-tagline {
-  font-size: 0.6rem;
-  letter-spacing: 0.24em;
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
   color: var(--muted);
 }
 
@@ -1349,7 +1187,7 @@ textarea {
 .modal-sheet {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   max-height: 88vh;
   overflow-y: auto;
   background: var(--ivory);
@@ -1398,7 +1236,7 @@ textarea {
 
 .modal-title {
   font-family: var(--font-serif);
-  font-size: 1.85rem;
+  font-size: 1.9rem;
   font-weight: 500;
   color: var(--bronze-deep);
   margin-bottom: 18px;
@@ -1705,81 +1543,21 @@ textarea {
 /* ============================================================================
    RESPONSIVE REFINEMENTS (TABLET & MOBILE)
    ============================================================================ */
-@media (max-width: 680px) {
-  .invite-shell {
-    padding: 0;
+@media (max-width: 900px) {
+  .hero-mid-row {
+    align-items: flex-start;
+    padding-top: 14px;
   }
-
-  .invite-card {
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .section-hero {
-    min-height: 100svh;
-  }
-
-  .hero-inner {
-    padding: 96px 20px 26px;
-  }
-
-  .lantern-1 { left: 4%; width: 42px; }
-  .lantern-2 { display: none; }
-  .lantern-3 { right: 4%; width: 40px; }
-
-  .palm-frond {
-    width: 112px;
-    height: 112px;
-    opacity: 0.5;
-  }
-
-  .floral-tl { width: 32%; }
-  .floral-tr { width: 22%; }
 
   .draped-quote {
-    position: relative;
-    left: auto;
-    top: auto;
-    max-width: 260px;
-    margin: 6px auto 12px;
-    padding: 12px 16px;
-  }
-
-  .hero-mandap-stage {
-    flex-direction: column-reverse;
-    align-items: center;
-    min-height: 260px;
-    margin: 8px -12px 0;
-  }
-
-  .mandap-arch-img {
-    width: 100%;
-  }
-
-  .hero-bottom-bar {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .countdown-box {
     margin-left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  .cd-unit {
-    min-width: 42px;
-  }
-
-  .section-inner {
-    padding: 60px 22px;
+    max-width: 210px;
+    padding: 14px 14px 16px;
   }
 
   .celebrations-spread {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 38px;
   }
 
   .polaroid-column {
@@ -1788,9 +1566,8 @@ textarea {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    gap: 16px;
+    gap: 18px;
     padding: 16px 8px 20px;
-    margin: 0 -8px;
     scrollbar-width: none;
   }
 
@@ -1799,24 +1576,93 @@ textarea {
   }
 
   .polaroid-card {
-    flex: 0 0 205px;
+    flex: 0 0 225px;
+    margin: 0;
     scroll-snap-align: center;
-    padding: 9px 9px 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-backdrop {
+    background-position: 50% 68%;
   }
 
-  .polaroid-card::before {
-    width: 48px;
-    height: 15px;
-    top: -8px;
+  .hero-inner {
+    padding: 58px 18px 22px;
   }
 
-  .polaroid-caption {
-    font-size: 1.05rem;
-    margin-top: 8px;
+  .hero-mid-row {
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .draped-quote {
+    max-width: 260px;
+    padding: 10px 14px 12px;
+  }
+
+  .draped-quote p {
+    font-size: 0.9rem;
+  }
+
+  .hero-bottom-bar {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .hero-cta-cluster {
+    flex-direction: column-reverse;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .countdown-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 11px 14px 9px;
+  }
+
+  .cd-unit {
+    min-width: 44px;
+  }
+
+  .click-here-btn {
+    width: 74px;
+    height: 74px;
+  }
+
+  .click-here-text {
+    font-size: 0.92rem;
+  }
+
+  .story-inner {
+    padding: 64px 20px 72px;
+  }
+
+  .celebrations-inner {
+    padding: 64px 20px 68px;
+  }
+
+  .timeline-column {
+    padding-left: 20px;
+    padding-right: 8px;
+  }
+
+  .event-row {
+    grid-template-columns: 58px 34px 1fr;
+    gap: 10px;
+  }
+
+  .event-row::before {
+    left: -24px;
+  }
+
+  .event-day {
+    font-size: 2rem;
   }
 
   .utility-nav {
-    flex-wrap: nowrap;
     gap: 8px;
   }
 
@@ -1825,21 +1671,12 @@ textarea {
     letter-spacing: 0.15em;
   }
 
-  .timeline-column {
-    padding-left: 18px;
-  }
-
-  .event-row {
-    grid-template-columns: 56px 34px 1fr;
-    gap: 8px;
-  }
-
-  .event-row::before {
-    left: -22px;
+  .rsvp-inner {
+    padding: 116px 20px 56px;
   }
 
   .rsvp-actions {
-    gap: 12px;
+    gap: 14px;
   }
 
   .circle-action {

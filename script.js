@@ -202,11 +202,17 @@
     $("heroSubtitle").textContent = couple.subtitle;
     $("heroQuote").textContent = couple.heroQuote;
 
-    if (assets?.heroOcean) {
-      $("heroOceanBg").style.backgroundImage = `url('${assets.heroOcean}')`;
+    if (assets?.heroMandapCouple) {
+      $("heroBackdrop").style.backgroundImage = `url('${assets.heroMandapCouple}')`;
     }
-    if (assets?.mandapArch) {
-      $("mandapArchImg").src = assets.mandapArch;
+    if (assets?.storyBg) {
+      $("storyBg").style.backgroundImage = `url('${assets.storyBg}')`;
+    }
+    if (assets?.celebrationsBg) {
+      $("celebrationsBg").style.backgroundImage = `url('${assets.celebrationsBg}')`;
+    }
+    if (assets?.rsvpBg) {
+      $("rsvpBg").style.backgroundImage = `url('${assets.rsvpBg}')`;
     }
 
     // Story

@@ -52,17 +52,17 @@ window.WEDDING_CONFIG = {
     // Left-column tilted scrapbook Polaroids (swap with your own photos anytime!)
     polaroids: [
       {
-        image: "assets/coastal/wedding-celebration.jpg",
+        image: "assets/coastal/polaroid-magic.jpg",
         caption: "More than a Wedding, A Week of Magic",
         tilt: "-3.2deg"
       },
       {
-        image: "assets/coastal/polaroid-magic.jpg",
+        image: "assets/coastal/polaroid-bonfire.jpg",
         caption: "Good Food, Good People",
         tilt: "2.6deg"
       },
       {
-        image: "assets/coastal/sunset-palms.jpg",
+        image: "assets/coastal/polaroid-coconut.jpg",
         caption: "Sun, Sea & Celebration",
         tilt: "-2.1deg"
       }
@@ -136,7 +136,7 @@ window.WEDDING_CONFIG = {
 
   // 5. DESTINATION BANNER & LOGISTICS (MAP • STAY • TRAVEL • GALLERY)
   banner: {
-    image: "assets/coastal/koh-mak-sunset.jpg",
+    image: "assets/coastal/beach-dinner.jpg",
     caption: "Good People Make the Best Destination"
   },
 
@@ -175,18 +175,18 @@ window.WEDDING_CONFIG = {
     ],
 
     gallery: [
-      { image: "assets/coastal/ocean-horizon.jpg", caption: "Where the Ocean Meets Forever — South Goa" },
-      { image: "assets/coastal/wedding-celebration.jpg", caption: "More than a Wedding, A Week of Magic" },
-      { image: "assets/coastal/polaroid-magic.jpg", caption: "Two Souls, One Horizon" },
-      { image: "assets/coastal/sunset-palms.jpg", caption: "Sun, Sea & Celebration" },
-      { image: "assets/coastal/koh-mak-sunset.jpg", caption: "Good People Make the Best Destination" },
-      { image: "assets/coastal/goa-palms.jpg", caption: "Grateful for the people who make life beautiful" }
+      { image: "assets/coastal/hero-mandap-couple.jpg", caption: "Beachfront Mandap — Where Forever Begins" },
+      { image: "assets/coastal/polaroid-magic.jpg", caption: "More than a Wedding, A Week of Magic" },
+      { image: "assets/coastal/polaroid-bonfire.jpg", caption: "Good Food, Good People" },
+      { image: "assets/coastal/polaroid-coconut.jpg", caption: "Sun, Sea & Celebration" },
+      { image: "assets/coastal/beach-dinner.jpg", caption: "Good People Make the Best Destination" },
+      { image: "assets/coastal/wedding-celebration.jpg", caption: "Grateful for the people who make life beautiful" }
     ]
   },
 
   // 6. RSVP & INTERACTIVE FOOTER
   rsvp: {
-    polaroidImage: "assets/coastal/goa-palms.jpg",
+    polaroidImage: "assets/coastal/wedding-celebration.jpg",
     polaroidCaption: "Grateful for the people who make life beautiful",
     thankYouLine: "THANK YOU FOR BEING A PART OF OUR STORY",
     heading: "PLEASE RSVP",
@@ -210,11 +210,11 @@ window.WEDDING_CONFIG = {
     volume: 0.42
   },
 
-  // 8. VISUAL ASSETS (All local, verified, zero external dependencies)
+  // 8. FULL-BLEED WIDESCREEN BACKDROP ARTWORK
   assets: {
-    heroOcean: "assets/coastal/ocean-horizon.jpg",
-    mandapArch: "assets/coastal/mandap-arch.png",
-    floralLeft: "assets/coastal/floral-left.png",
-    floralRight: "assets/coastal/floral-right.png"
+    heroMandapCouple: "assets/coastal/hero-mandap-couple.jpg",
+    storyBg: "assets/coastal/story-bg.jpg",
+    celebrationsBg: "assets/coastal/celebrations-bg.jpg",
+    rsvpBg: "assets/coastal/rsvp-bg.jpg"
   }
 };
