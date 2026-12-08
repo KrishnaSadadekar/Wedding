@@ -1,12 +1,18 @@
 /**
  * ============================================================================
- * COASTAL WEDDING E-INVITATION — SINGLE CONFIGURATION FILE
+ * COASTAL WEDDING E-INVITATION — v4 CANVA PRO DYNAMIC EDITION CONFIG
  * ============================================================================
  * Edit ANY placeholder text, date, venue, event, WhatsApp number, or photo
  * below. Every section on the website updates automatically!
+ *
+ * Connected Canva Pro Designs:
+ * - Interactive Website: https://www.canva.com/d/7bi9ym3yuiiwIVr (ID: DAHdIJxjkc4)
+ * - 5-Slide Pro Asset Deck: https://www.canva.com/d/DHr3_geb9Y3nz-F (ID: DAHdIPMHSL8)
  */
 
 window.WEDDING_CONFIG = {
+  version: "v4-canva-pro-dynamic",
+
   // 1. COUPLE & COVER DETAILS (Placeholders — replace with your details)
   couple: {
     partnerOne: "SANKET",
@@ -22,7 +28,6 @@ window.WEDDING_CONFIG = {
   },
 
   // 2. MAIN WEDDING DATE & TIME (Drives the Live Countdown Timer)
-  // Format: YYYY-MM-DDTHH:MM:SS+05:30 (IST)
   weddingDateISO: "2027-02-18T17:30:00+05:30",
 
   // 3. OUR STORY SECTION
@@ -42,34 +47,32 @@ window.WEDDING_CONFIG = {
     ]
   },
 
-  // 4. THE CELEBRATIONS (Scrapbook Polaroids + 5-Event Timeline)
+  // 4. THE CELEBRATIONS (Canva Pro Scrapbook + 5-Event Live Timeline)
   celebrations: {
     kicker: "A FEW DAYS · A LIFETIME OF MEMORIES",
     headingPrefix: "THE",
     headingScript: "Celebrations",
     subline: "LOVE • LAUGHTER • GOOD COMPANY",
 
-    // Left-column tilted scrapbook Polaroids (all ultra-sharp — swap with your own photos anytime!)
+    // Canva Pro 5-Polaroid Coastal Scrapbook Panel + Highlight Caption
+    scrapbookImage: "assets/canva-pro/pro-scrapbook-panel.jpg",
+    scrapbookCaption: "More than a Wedding — A Week of Coastal Magic",
+
+    // Additional Highlight Polaroids (shown in Gallery & optional scrapbook cards)
     polaroids: [
-      {
-        image: "assets/coastal/polaroid-magic.jpg",
-        caption: "More than a Wedding, A Week of Magic",
-        tilt: "-3.2deg"
-      },
       {
         image: "assets/coastal/polaroid-bonfire.jpg",
         caption: "Good Food, Good People",
-        tilt: "2.6deg"
+        tilt: "-2.6deg"
       },
       {
         image: "assets/coastal/polaroid-coconut.jpg",
         caption: "Sun, Sea & Celebration",
-        tilt: "-2.1deg"
+        tilt: "2.4deg"
       }
     ],
 
-    // Right-column vertical event itinerary
-    // Icons: "cocktail", "mehendi", "sangeet", "rings", "brunch"
+    // 5-Event Vertical Timeline
     events: [
       {
         dayKey: "16",
@@ -149,10 +152,12 @@ window.WEDDING_CONFIG = {
     ]
   },
 
-  // 5. DESTINATION BANNER & LOGISTICS (MAP • STAY • TRAVEL • GALLERY)
+  // 5. DESTINATION BEACHSIDE DINNER & LOGISTICS (MAP • STAY • TRAVEL • GALLERY)
   banner: {
-    image: "assets/coastal/beach-dinner.jpg",
-    caption: "Good People Make the Best Destination"
+    image: "assets/canva-pro/pro-dinner-canopy.jpg",
+    kicker: "DESTINATION BEACHSIDE DINNER",
+    caption: "Good People Make the Best Destination",
+    note: "Where ocean whispers meet candlelight, laughter, and stories that stay long after the waves settle."
   },
 
   logistics: {
@@ -191,11 +196,11 @@ window.WEDDING_CONFIG = {
 
     gallery: [
       { image: "assets/coastal/hero-mandap-couple.jpg", caption: "Beachfront Mandap — Where Forever Begins" },
-      { image: "assets/coastal/polaroid-magic.jpg", caption: "More than a Wedding, A Week of Magic" },
-      { image: "assets/coastal/polaroid-bonfire.jpg", caption: "Good Food, Good People" },
-      { image: "assets/coastal/polaroid-coconut.jpg", caption: "Sun, Sea & Celebration" },
-      { image: "assets/coastal/beach-dinner.jpg", caption: "Good People Make the Best Destination" },
-      { image: "assets/coastal/goa-palms.jpg", caption: "Grateful for the people who make life beautiful" }
+      { image: "assets/canva-pro/pro-canopy-sunset.jpg", caption: "Jasmine & Crimson Rose Sunset Canopy (Canva Pro)" },
+      { image: "assets/canva-pro/pro-story-umbrella.jpg", caption: "Coastal Lounge & Fringed Beach Umbrella (Canva Pro)" },
+      { image: "assets/canva-pro/pro-scrapbook-panel.jpg", caption: "The Celebrations Scrapbook Memories (Canva Pro)" },
+      { image: "assets/canva-pro/pro-dinner-canopy.jpg", caption: "Candlelit Beachside Sunset Dinner (Canva Pro)" },
+      { image: "assets/coastal/polaroid-bonfire.jpg", caption: "Good Food, Good People — Twilight Bonfire" }
     ]
   },
 
@@ -220,34 +225,33 @@ window.WEDDING_CONFIG = {
 
   // 7. RSVP & INTERACTIVE FOOTER
   rsvp: {
-    polaroidImage: "assets/coastal/goa-palms.jpg",
+    polaroidImage: "assets/canva-pro/pro-canopy-sunset.jpg",
     polaroidCaption: "Grateful for the people who make life beautiful",
     thankYouLine: "THANK YOU FOR BEING A PART OF OUR STORY",
     heading: "PLEASE RSVP",
     subline: "YOUR PRESENCE MAKES OUR CELEBRATION EVEN MORE SPECIAL",
     deadline: "Kindly respond by 15 January 2027",
 
-    // Replace with your real WhatsApp number (country code + digits, no + or spaces)
     whatsappNumber: "919876543210",
     defaultWhatsAppGreeting: "Warmest congratulations on your wedding!",
 
-    // Main Wedding Calendar Event details
     calendarTitle: "Sanket & Meera's Wedding — Goa",
     calendarDescription: "Join us by the sea to celebrate the wedding of Sanket & Meera! Three days of love, music, and coastal magic in South Goa.",
     calendarStartUTC: "20270216T130000Z",
     calendarEndUTC: "20270219T090000Z"
   },
 
-  // 8. BACKGROUND MUSIC (Reuses assets/bg-music.mp4 already in this repo)
+  // 8. BACKGROUND MUSIC
   music: {
     src: "assets/bg-music.mp4",
     volume: 0.42
   },
 
-  // 9. FULL-BLEED WIDESCREEN BACKDROP ARTWORK
+  // 9. CANVA PRO + SHARP EDITORIAL ASSETS
   assets: {
     heroMandapCouple: "assets/coastal/hero-mandap-couple.jpg",
-    storyBg: "assets/coastal/story-bg.jpg",
+    gateCanopyBg: "assets/canva-pro/pro-canopy-sunset.jpg",
+    storyPanel: "assets/canva-pro/pro-story-umbrella.jpg",
     celebrationsBg: "assets/coastal/celebrations-bg.jpg",
     rsvpBg: "assets/coastal/rsvp-bg.jpg"
   }

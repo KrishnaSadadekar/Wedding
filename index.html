@@ -12,7 +12,7 @@
   <meta property="og:description" content="A Celebration of Love by the Sea · 16–19 February 2027 · Goa" />
   <meta property="og:image" content="assets/coastal/hero-mandap-couple.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#FAF4EC" />
+  <meta name="theme-color" content="#F7F1E7" />
 
   <!-- Editorial Typography Pairing -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,14 +38,15 @@
   <audio id="bgMusic" loop preload="metadata"></audio>
 
   <!-- ==================================================================== -->
-  <!-- CINEMATIC SILK CURTAIN OPENING GATE                                  -->
+  <!-- CINEMATIC CANVA-PRO JASMINE CANOPY + SILK CURTAIN OPENING GATE       -->
   <!-- ==================================================================== -->
   <div class="curtain-gate" id="curtainGate" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="gate-canopy-backdrop" id="gateCanopyBg" aria-hidden="true"></div>
     <div class="silk-panel silk-panel-left" aria-hidden="true"></div>
     <div class="silk-panel silk-panel-right" aria-hidden="true"></div>
 
     <div class="gate-card">
-      <p class="gate-eyebrow" id="gateEyebrow">YOU ARE CORDIALLY INVITED TO THE WEDDING OF</p>
+      <p class="gate-eyebrow" id="gateEyebrow">TOGETHER WITH OUR FAMILIES</p>
 
       <div class="gate-seal-wrap">
         <div class="gate-seal-orbit" aria-hidden="true"></div>
@@ -104,7 +105,16 @@
     </button>
   </div>
 
-  <!-- Floating Glass Section Pill Navigation (Appears smoothly on scroll) -->
+  <!-- Canva-Pro-Inspired Right-Edge Vertical Dot Navigator (Desktop) -->
+  <nav class="side-dot-nav" id="sideDotNav" aria-label="Page sections">
+    <a href="#cover" class="side-dot active" data-section="cover" data-label="Home" aria-label="Home"></a>
+    <a href="#story" class="side-dot" data-section="story" data-label="Our Story" aria-label="Our Story"></a>
+    <a href="#celebrations" class="side-dot" data-section="celebrations" data-label="Celebrations" aria-label="Celebrations"></a>
+    <a href="#destination" class="side-dot" data-section="destination" data-label="Dinner & Venue" aria-label="Dinner & Venue"></a>
+    <a href="#rsvp" class="side-dot" data-section="rsvp" data-label="RSVP" aria-label="RSVP"></a>
+  </nav>
+
+  <!-- Floating Glass Section Pill Navigation (Bottom, Mobile & Scroll) -->
   <nav class="floating-nav" id="floatingNav" aria-label="Quick section navigation">
     <a href="#cover" class="fnav-link active" data-section="cover">Home</a>
     <a href="#story" class="fnav-link" data-section="story">Story</a>
@@ -133,7 +143,6 @@
       <div class="hero-bottom-vignette" aria-hidden="true"></div>
 
       <div class="hero-inner">
-        <!-- Left Floating Editorial Lockup (Clear of the Center Bride & Groom!) -->
         <div class="hero-left-column">
           <div class="hero-title-glass reveal">
             <p class="hero-eyebrow" id="heroFamilies">With love &amp; blessings from both our families</p>
@@ -152,7 +161,6 @@
           </div>
         </div>
 
-        <!-- Bottom-Right Cluster: Live Animated Countdown + Circular "Click here" -->
         <div class="hero-bottom-bar">
           <div class="hero-cta-cluster">
             <div class="countdown-box" aria-label="Countdown to the wedding">
@@ -188,18 +196,16 @@
         </div>
       </div>
 
-      <!-- Subtle Scroll Cue -->
       <a href="#story" class="scroll-cue" aria-label="Scroll to Our Story">
         <span class="scroll-cue-line"></span>
       </a>
     </header>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: FULL-BLEED "OUR STORY" + COASTAL UMBRELLA & ICONS       -->
+    <!-- SECTION 2: CANVA PRO TORN-PAPER SPLIT "OUR STORY" SPREAD           -->
     <!-- ================================================================== -->
-    <section class="section-full section-story" id="story">
-      <div class="section-bg story-bg" id="storyBg" aria-hidden="true"></div>
-      <div class="section-container story-inner">
+    <section class="section-split section-story-pro" id="story">
+      <div class="split-copy-pane story-pane">
         <div class="ornament-mini reveal" aria-hidden="true">
           <svg viewBox="0 0 80 18" fill="none">
             <line x1="4" y1="9" x2="31" y2="9" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
@@ -214,17 +220,27 @@
           <!-- Populated from config.js -->
         </div>
 
-        <!-- 2x3 Coastal & Travel Fine-Line Icon Grid (Staggered Entrance) -->
+        <!-- 2x3 Coastal & Travel Fine-Line Icon Grid -->
         <div class="coastal-icon-grid reveal" id="coastalIconGrid" aria-label="Destination highlights">
           <!-- Populated from config.js -->
         </div>
 
         <p class="story-signoff reveal" id="destinationGreeting">See you in Goa</p>
       </div>
+
+      <div class="split-art-pane" id="storyArtPane">
+        <img
+          id="storyPanelImg"
+          class="split-art-img parallax-subtle"
+          src="assets/canva-pro/pro-story-umbrella.jpg"
+          alt="Sheer blush curtains, bougainvillea, woven rattan lantern and fringed beach umbrella overlooking the sea"
+          loading="lazy"
+        />
+      </div>
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 3: FULL-BLEED "THE Celebrations" DYNAMIC SCRAPBOOK         -->
+    <!-- SECTION 3: CANVA PRO SCRAPBOOK + LIVE SCROLL-SYNCED TIMELINE       -->
     <!-- ================================================================== -->
     <section class="section-full section-celebrations" id="celebrations">
       <div class="section-bg celebrations-bg" id="celebrationsBg" aria-hidden="true"></div>
@@ -235,7 +251,6 @@
             <span class="cel-the" id="celPrefix">THE</span>
             <h2 class="cel-script" id="celScript">Celebrations</h2>
           </div>
-          <!-- Delicate Heart Flourish -->
           <svg class="heart-flourish" viewBox="0 0 120 26" fill="none" aria-hidden="true">
             <path d="M8 14 Q32 14 48 13" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
             <path d="M60 21 C57 17.5 51 14 51 9.5 C51 6.8 53.2 5 55.6 5 C57.4 5 59 6.1 60 7.7 C61 6.1 62.6 5 64.4 5 C66.8 5 69 6.8 69 9.5 C69 14 63 17.5 60 21 Z" stroke="currentColor" stroke-width="1.15" fill="rgba(182,110,104,0.16)" />
@@ -243,17 +258,26 @@
           </svg>
           <p class="tracked-subline" id="celSubline">LOVE • LAUGHTER • GOOD COMPANY</p>
 
-          <!-- Interactive Day Filter Pills -->
+          <!-- Interactive Ceremony Day Filter Pills -->
           <div class="day-filter-bar" id="dayFilterBar" role="tablist" aria-label="Filter ceremonies by day">
             <!-- Populated from config.js -->
           </div>
         </header>
 
-        <!-- Editorial Two-Column Scrapbook Spread -->
         <div class="celebrations-spread">
-          <!-- Left Column: Interactive 3D-Tilt Polaroid Scrapbook Cards -->
-          <div class="polaroid-column" id="polaroidColumn">
-            <!-- Populated from config.js -->
+          <!-- Left Column: Canva Pro 5-Polaroid Coastal Collage + Mini Polaroids -->
+          <div class="scrapbook-showcase">
+            <figure class="pro-collage-card tilt-card reveal" id="proScrapbookCard" tabindex="0" role="button" aria-label="Open coastal celebrations gallery">
+              <div class="pro-collage-img-wrap">
+                <img id="proScrapbookImg" src="assets/canva-pro/pro-scrapbook-panel.jpg" alt="Coastal wedding Polaroid scrapbook with bridal mehendi hands, mandap, rattan lanterns, and jasmine garlands" loading="lazy" />
+                <div class="polaroid-sheen" aria-hidden="true"></div>
+              </div>
+              <figcaption class="pro-collage-caption" id="proScrapbookCaption">More than a Wedding — A Week of Coastal Magic</figcaption>
+            </figure>
+
+            <div class="mini-polaroid-pair" id="polaroidColumn">
+              <!-- Populated from config.js -->
+            </div>
           </div>
 
           <!-- Right Column: Scroll-Synced Animated Progress Timeline -->
@@ -270,19 +294,17 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: FULL-BLEED PARALLAX SUNSET DINNER + LOGISTICS BAR       -->
+    <!-- SECTION 4: CANVA PRO BEACHSIDE DINNER SPLIT + LOGISTICS BAR        -->
     <!-- ================================================================== -->
-    <section class="section-destination" id="destination">
-      <div class="destination-banner" id="destinationBanner">
-        <img id="bannerImage" class="banner-parallax-img" src="assets/coastal/beach-dinner.jpg" alt="Sunset candlelit beachside wedding dinner table" />
-        <div class="banner-scrim" aria-hidden="true"></div>
-        <div class="banner-content reveal">
-          <p class="banner-caption" id="bannerCaption">Good People Make the Best Destination</p>
-          <p class="banner-sub-tag">BENAULIM BEACHFRONT &middot; SOUTH GOA</p>
-        </div>
-      </div>
+    <section class="section-split section-destination-pro" id="destination">
+      <div class="split-copy-pane dinner-pane">
+        <p class="tracked-kicker reveal" id="bannerKicker">DESTINATION BEACHSIDE DINNER</p>
+        <h2 class="dinner-script-heading reveal" id="bannerCaption">Good People Make the Best Destination</h2>
+        <div class="hero-divider reveal" aria-hidden="true"><span></span><i></i><span></span></div>
+        <p class="dinner-note reveal" id="bannerNote">
+          Where ocean whispers meet candlelight, laughter, and stories that stay long after the waves settle.
+        </p>
 
-      <div class="utility-strip">
         <nav class="utility-nav reveal" aria-label="Destination logistics">
           <button type="button" class="utility-link" data-modal="map">MAP</button>
           <span class="utility-dot" aria-hidden="true">•</span>
@@ -295,19 +317,29 @@
 
         <p class="see-you-signoff reveal" id="destinationSignoff">SEE YOU IN GOA!</p>
       </div>
+
+      <div class="split-art-pane" id="destinationBanner">
+        <img
+          id="bannerImage"
+          class="split-art-img parallax-subtle"
+          src="assets/canva-pro/pro-dinner-canopy.jpg"
+          alt="Sunset candlelit beachside wedding dinner beneath jasmine garlands and sheer blush canopy"
+          loading="lazy"
+        />
+      </div>
     </section>
 
     <!-- ================================================================== -->
-    <!-- SECTION 5: FULL-BLEED ARCHED LANTERN RSVP + BLESSINGS WALL         -->
+    <!-- SECTION 5: ARCHED LANTERN RSVP + LIVE WISHES WALL & MONOGRAM       -->
     <!-- ================================================================== -->
     <footer class="section-full section-rsvp" id="rsvp">
       <div class="section-bg rsvp-bg" id="rsvpBg" aria-hidden="true"></div>
       <div class="section-container rsvp-inner">
-        <!-- Hanging Interactive 3D Polaroid Note -->
+        <!-- Hanging Interactive 3D Polaroid (Canva Pro Sunset Canopy) -->
         <figure class="hanging-polaroid tilt-card reveal" id="rsvpPolaroid" tabindex="0" role="button" aria-label="View photo in gallery">
           <span class="polaroid-pin" aria-hidden="true"></span>
           <div class="polaroid-frame">
-            <img id="rsvpPolaroidImg" src="assets/coastal/goa-palms.jpg" alt="Sunset over Goa palms" />
+            <img id="rsvpPolaroidImg" src="assets/canva-pro/pro-canopy-sunset.jpg" alt="Jasmine and rose floral wedding canopy at sunset" />
           </div>
           <figcaption id="rsvpPolaroidCaption">Grateful for the people who make life beautiful</figcaption>
         </figure>
@@ -367,7 +399,7 @@
             <button type="button" class="wish-add-btn" id="openWishBtn">+ Leave a Blessing</button>
           </div>
           <div class="wishes-grid" id="wishesGrid">
-            <!-- Populated dynamically from config.js + saved guest wishes -->
+            <!-- Populated dynamically -->
           </div>
         </div>
 
@@ -376,7 +408,7 @@
           <div class="monogram-ring">
             <span id="monogramText">S&amp;M</span>
           </div>
-          <p class="crest-tagline">INVITED WITH LOVE · COASTAL EDITION</p>
+          <p class="crest-tagline">INVITED WITH LOVE · CANVA PRO COASTAL EDITION</p>
         </div>
       </div>
     </footer>
@@ -384,7 +416,7 @@
   </main>
 
   <!-- ==================================================================== -->
-  <!-- EDITORIAL MODALS (MAP, STAY, TRAVEL, GALLERY, RSVP, WISHES, EDIT)    -->
+  <!-- EDITORIAL MODALS                                                     -->
   <!-- ==================================================================== -->
   <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">

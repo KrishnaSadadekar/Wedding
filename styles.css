@@ -3,8 +3,8 @@
    ============================================================================ */
 
 :root {
-  --ivory: #faf4ec;
-  --parchment: #f4eadb;
+  --ivory: #f7f1e7;
+  --parchment: #f3eadc;
   --paper-deep: #ede0ce;
   --blush: #e4bdb6;
   --blush-soft: rgba(232, 189, 180, 0.32);
@@ -134,6 +134,23 @@ textarea {
   display: none;
 }
 
+.gate-canopy-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/canva-pro/pro-canopy-sunset.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.42;
+  filter: saturate(1.06);
+  z-index: 0;
+  transition: opacity 0.9s ease, transform 1.2s var(--ease-silk);
+}
+
+.curtain-gate.opening .gate-canopy-backdrop {
+  opacity: 0;
+  transform: scale(1.08);
+}
+
 .silk-panel {
   position: absolute;
   top: 0;
@@ -153,7 +170,7 @@ textarea {
       rgba(255, 250, 244, 0.25) 38px,
       rgba(218, 174, 165, 0.18) 76px
     ),
-    linear-gradient(135deg, #f8eee2 0%, #f3dfd5 55%, #ebd0c5 100%);
+    linear-gradient(135deg, rgba(248, 238, 226, 0.88) 0%, rgba(243, 223, 213, 0.84) 55%, rgba(235, 208, 197, 0.86) 100%);
   box-shadow: inset -18px 0 36px rgba(96, 56, 44, 0.12);
 }
 
@@ -166,7 +183,7 @@ textarea {
       rgba(255, 250, 244, 0.25) 38px,
       rgba(228, 189, 182, 0.14) 76px
     ),
-    linear-gradient(225deg, #f8eee2 0%, #f3dfd5 55%, #ebd0c5 100%);
+    linear-gradient(225deg, rgba(248, 238, 226, 0.88) 0%, rgba(243, 223, 213, 0.84) 55%, rgba(235, 208, 197, 0.86) 100%);
   box-shadow: inset 18px 0 36px rgba(96, 56, 44, 0.12);
 }
 
@@ -383,6 +400,66 @@ textarea {
 @keyframes pulseRing {
   0%, 100% { box-shadow: 0 0 0 0 rgba(154, 63, 75, 0.28), 0 6px 20px rgba(34, 22, 16, 0.18); }
   50% { box-shadow: 0 0 0 8px rgba(154, 63, 75, 0), 0 6px 20px rgba(34, 22, 16, 0.18); }
+}
+
+/* Canva-Pro-Inspired Right-Edge Vertical Dot Navigator */
+.side-dot-nav {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 730;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 9px;
+  border-radius: 999px;
+  background: rgba(250, 244, 236, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(142, 108, 69, 0.26);
+  box-shadow: 0 10px 26px rgba(34, 20, 14, 0.14);
+}
+
+.side-dot {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bronze-deep);
+  background: transparent;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.side-dot.active,
+.side-dot:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  transform: scale(1.18);
+}
+
+.side-dot::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bronze-deep);
+  color: #fffaf3;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.side-dot:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 
 /* Floating Glass Pill Nav */
@@ -790,7 +867,141 @@ textarea {
 }
 
 /* ============================================================================
-   SECTION 2: FULL-BLEED "OUR STORY" + COASTAL UMBRELLA & ICONS
+   CANVA PRO TORN-PAPER SPLIT SECTIONS (OUR STORY & DESTINATION DINNER)
+   ============================================================================ */
+.section-split {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  min-height: 86svh;
+  background-color: var(--ivory);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  border-top: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.split-copy-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(56px, 7vh, 96px) clamp(28px, 5vw, 72px);
+  position: relative;
+  z-index: 3;
+}
+
+.split-art-pane {
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+  background: var(--ivory);
+}
+
+.split-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  transition: transform 0.8s var(--ease-editorial);
+  will-change: transform;
+}
+
+.story-pane .story-copy {
+  max-width: 500px;
+}
+
+.dinner-pane {
+  padding-top: clamp(64px, 8vh, 100px);
+  padding-bottom: clamp(64px, 8vh, 100px);
+}
+
+.dinner-script-heading {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+  color: var(--bronze-deep);
+  line-height: 1.15;
+  max-width: 480px;
+}
+
+.dinner-note {
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 1.35vw, 1.24rem);
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 440px;
+  margin-bottom: 30px;
+}
+
+/* Canva Pro Scrapbook Collage + Mini Polaroids in Celebrations */
+.scrapbook-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pro-collage-card {
+  position: relative;
+  background: #fffdf9;
+  padding: 12px 12px 18px;
+  border-radius: 6px;
+  box-shadow: 0 18px 42px rgba(56, 38, 26, 0.16);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+}
+
+.pro-collage-card:hover {
+  box-shadow: 0 26px 52px rgba(56, 38, 26, 0.22);
+}
+
+.pro-collage-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  aspect-ratio: 1 / 1.02;
+}
+
+.pro-collage-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.pro-collage-card:hover .pro-collage-img-wrap img {
+  transform: scale(1.04);
+}
+
+.pro-collage-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--bronze-deep);
+}
+
+.mini-polaroid-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.mini-polaroid-pair .polaroid-card {
+  padding: 9px 9px 14px;
+  max-width: none;
+}
+
+.mini-polaroid-pair .polaroid-caption {
+  font-size: 1.05rem;
+  margin-top: 8px;
+}
+
+/* ============================================================================
+   SECTION 2: LEGACY STORY TYPOGRAPHY HELPERS
    ============================================================================ */
 .section-story {
   min-height: 86svh;
@@ -2086,6 +2297,20 @@ textarea {
    RESPONSIVE REFINEMENTS (TABLET & MOBILE)
    ============================================================================ */
 @media (max-width: 960px) {
+  .side-dot-nav {
+    display: none;
+  }
+
+  .section-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .split-art-pane {
+    min-height: 360px;
+    aspect-ratio: 4 / 3.4;
+  }
+
   .hero-left-column {
     justify-content: center;
     padding-top: 12px;

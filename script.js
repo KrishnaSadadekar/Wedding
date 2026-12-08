@@ -411,7 +411,8 @@
     $("heroQuote").textContent = couple.heroQuote;
 
     if (assets?.heroMandapCouple) $("heroPhotoImg").src = assets.heroMandapCouple;
-    if (assets?.storyBg) $("storyBg").style.backgroundImage = `url('${assets.storyBg}')`;
+    if (assets?.gateCanopyBg) $("gateCanopyBg").style.backgroundImage = `url('${assets.gateCanopyBg}')`;
+    if (assets?.storyPanel) $("storyPanelImg").src = assets.storyPanel;
     if (assets?.celebrationsBg) $("celebrationsBg").style.backgroundImage = `url('${assets.celebrationsBg}')`;
     if (assets?.rsvpBg) $("rsvpBg").style.backgroundImage = `url('${assets.rsvpBg}')`;
 
@@ -434,14 +435,16 @@
     $("celPrefix").textContent = celebrations.headingPrefix;
     $("celScript").textContent = celebrations.headingScript;
     $("celSubline").textContent = celebrations.subline;
+    if (celebrations.scrapbookImage) $("proScrapbookImg").src = celebrations.scrapbookImage;
+    if (celebrations.scrapbookCaption) $("proScrapbookCaption").textContent = celebrations.scrapbookCaption;
 
     renderDayFilters();
 
     $("polaroidColumn").innerHTML = celebrations.polaroids
       .map((pol, idx) => {
-        const galleryIdx = Math.min(idx + 1, logistics.gallery.length - 1);
+        const galleryIdx = Math.min(idx + 4, logistics.gallery.length - 1);
         return `
-        <figure class="polaroid-card tilt-card reveal" style="--tilt:${escapeHTML(pol.tilt || "-2deg")}" data-gallery-idx="${galleryIdx}" data-depth="${(idx + 1) * 0.45}" tabindex="0" role="button" aria-label="View ${escapeHTML(pol.caption)}">
+        <figure class="polaroid-card tilt-card reveal" style="--tilt:${escapeHTML(pol.tilt || "-2deg")}" data-gallery-idx="${galleryIdx}" tabindex="0" role="button" aria-label="View ${escapeHTML(pol.caption)}">
           <div class="polaroid-img-wrap">
             <img src="${escapeHTML(pol.image)}" alt="${escapeHTML(pol.caption)}" loading="lazy" />
             <div class="polaroid-sheen" aria-hidden="true"></div>
@@ -482,6 +485,8 @@
     // Destination Banner
     $("bannerImage").src = banner.image;
     $("bannerCaption").textContent = banner.caption;
+    if (banner.kicker && $("bannerKicker")) $("bannerKicker").textContent = banner.kicker;
+    if (banner.note && $("bannerNote")) $("bannerNote").textContent = banner.note;
     $("destinationSignoff").textContent = couple.destinationSignoff;
 
     // RSVP Footer
@@ -620,6 +625,12 @@
     floatingNav.querySelectorAll(".fnav-link").forEach((a) => {
       a.classList.toggle("active", a.dataset.section === currentSec);
     });
+    const sideNav = $("sideDotNav");
+    if (sideNav) {
+      sideNav.querySelectorAll(".side-dot").forEach((d) => {
+        d.classList.toggle("active", d.dataset.section === currentSec);
+      });
+    }
 
     // 3. Scroll-synced Celebrations timeline progress rail + active ceremony node
     const tlCol = $("timelineColumn");
@@ -636,18 +647,16 @@
       });
     }
 
-    // 4. Subtle parallax on Destination sunset dinner banner
+    // 4. Subtle parallax zoom on Canva Pro split art panels
     if (!prefersReduced) {
-      const bannerEl = $("destinationBanner");
-      const bannerImg = $("bannerImage");
-      if (bannerEl && bannerImg) {
-        const br = bannerEl.getBoundingClientRect();
+      document.querySelectorAll(".parallax-subtle").forEach((img) => {
+        const br = img.parentElement.getBoundingClientRect();
         if (br.top < vh && br.bottom > 0) {
           const ratio = (vh - br.top) / (vh + br.height);
-          const shift = (ratio - 0.5) * 12;
-          bannerImg.style.transform = `translate3d(0, ${shift - 6}%, 0)`;
+          const scale = 1.0 + ratio * 0.055;
+          img.style.transform = `scale(${scale.toFixed(4)})`;
         }
-      }
+      });
     }
   }
 
@@ -1160,7 +1169,7 @@
   customizeToggle.addEventListener("click", openCustomizeModal);
 
   const rsvpPol = $("rsvpPolaroid");
-  const openRsvpPhoto = () => openGalleryModal(config.logistics.gallery.length - 1);
+  const openRsvpPhoto = () => openGalleryModal(1);
   rsvpPol.addEventListener("click", openRsvpPhoto);
   rsvpPol.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -1168,6 +1177,18 @@
       openRsvpPhoto();
     }
   });
+
+  const proScrap = $("proScrapbookCard");
+  if (proScrap) {
+    const openScrap = () => openGalleryModal(3);
+    proScrap.addEventListener("click", openScrap);
+    proScrap.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openScrap();
+      }
+    });
+  }
 
   // IntersectionObserver for smooth reveals
   function observeReveals() {
