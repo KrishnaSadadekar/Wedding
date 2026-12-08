@@ -1,19 +1,19 @@
 /**
  * ============================================================================
- * COASTAL WEDDING E-INVITATION — v4 CANVA PRO DYNAMIC EDITION CONFIG
+ * COASTAL WEDDING E-INVITATION — v5 DYNAMIC CANVA ELEMENTS EDITION
  * ============================================================================
- * Edit ANY placeholder text, date, venue, event, WhatsApp number, or photo
- * below. Every section on the website updates automatically!
+ * Built on v3's beloved full-bleed widescreen layout + razor-sharp Bride & Groom
+ * Hero, elevated with independent animated Canva floral layers, swaying glowing
+ * lanterns, interactive Gold-Foil Scratch Card, expandable ceremony color
+ * palettes, gliding editorial marquee, cursor stardust & 60fps petal canvas.
  *
- * Connected Canva Pro Designs:
- * - Interactive Website: https://www.canva.com/d/7bi9ym3yuiiwIVr (ID: DAHdIJxjkc4)
- * - 5-Slide Pro Asset Deck: https://www.canva.com/d/DHr3_geb9Y3nz-F (ID: DAHdIPMHSL8)
+ * Edit ANY placeholder below — every section updates automatically!
  */
 
 window.WEDDING_CONFIG = {
-  version: "v4-canva-pro-dynamic",
+  version: "v5-dynamic-elements-pro",
 
-  // 1. COUPLE & COVER DETAILS (Placeholders — replace with your details)
+  // 1. COUPLE & COVER DETAILS (Placeholders — edit anytime)
   couple: {
     partnerOne: "SANKET",
     partnerTwo: "MEERA",
@@ -27,8 +27,15 @@ window.WEDDING_CONFIG = {
     familiesLine: "With love & blessings from both our families"
   },
 
-  // 2. MAIN WEDDING DATE & TIME (Drives the Live Countdown Timer)
+  // 2. MAIN WEDDING DATE & TIME (Drives Live Countdown + Scratch Reveal)
   weddingDateISO: "2027-02-18T17:30:00+05:30",
+  saveTheDate: {
+    kicker: "SCRATCH THE GOLD FOIL TO REVEAL",
+    dayName: "Thursday",
+    dateLarge: "18 February 2027",
+    locationLine: "Beachfront Mandap · South Goa",
+    celebrationNote: "Festivities begin Tuesday, 16 February at sunset"
+  },
 
   // 3. OUR STORY SECTION
   story: {
@@ -47,32 +54,33 @@ window.WEDDING_CONFIG = {
     ]
   },
 
-  // 4. THE CELEBRATIONS (Canva Pro Scrapbook + 5-Event Live Timeline)
+  // 4. THE CELEBRATIONS (Interactive Polaroids + Expandable 5-Event Timeline)
   celebrations: {
     kicker: "A FEW DAYS · A LIFETIME OF MEMORIES",
     headingPrefix: "THE",
     headingScript: "Celebrations",
     subline: "LOVE • LAUGHTER • GOOD COMPANY",
 
-    // Canva Pro 5-Polaroid Coastal Scrapbook Panel + Highlight Caption
-    scrapbookImage: "assets/canva-pro/pro-scrapbook-panel.jpg",
-    scrapbookCaption: "More than a Wedding — A Week of Coastal Magic",
-
-    // Additional Highlight Polaroids (shown in Gallery & optional scrapbook cards)
+    // Left-column 3D magnetic Polaroids (mix of Canva Pro + sharp coastal art)
     polaroids: [
+      {
+        image: "assets/canva-pro/pro-canopy-sunset.jpg",
+        caption: "More than a Wedding, A Week of Magic",
+        tilt: "-3.2deg"
+      },
       {
         image: "assets/coastal/polaroid-bonfire.jpg",
         caption: "Good Food, Good People",
-        tilt: "-2.6deg"
+        tilt: "2.6deg"
       },
       {
         image: "assets/coastal/polaroid-coconut.jpg",
         caption: "Sun, Sea & Celebration",
-        tilt: "2.4deg"
+        tilt: "-2.1deg"
       }
     ],
 
-    // 5-Event Vertical Timeline
+    // Right-column expandable 5-event itinerary with Dress Code Swatches
     events: [
       {
         dayKey: "16",
@@ -85,6 +93,8 @@ window.WEDDING_CONFIG = {
         time: "6:30 PM Onwards",
         venue: "The Ocean's Deck",
         dressCode: "Breezy Resort Chic",
+        dressNote: "Flowing silhouettes, linen shirts, coastal sand & coral tones.",
+        palette: ["#F5E6D3", "#E8B4A0", "#7EA8A6", "#D98A6C"],
         startISO: "2027-02-16T18:30:00+05:30",
         startUTC: "20270216T130000Z",
         endUTC: "20270216T170000Z"
@@ -100,6 +110,8 @@ window.WEDDING_CONFIG = {
         time: "12:00 PM Onwards",
         venue: "Garden Pavilion",
         dressCode: "Pastels & Florals",
+        dressNote: "Playful prints, sunlit marigold, mint sage, and soft blush.",
+        palette: ["#F3C969", "#A8C3A4", "#F2C6C2", "#FAF1DF"],
         startISO: "2027-02-17T12:00:00+05:30",
         startUTC: "20270217T063000Z",
         endUTC: "20270217T103000Z"
@@ -115,6 +127,8 @@ window.WEDDING_CONFIG = {
         time: "7:30 PM Onwards",
         venue: "Ocean Pavilion",
         dressCode: "Indo-Western Glam",
+        dressNote: "Jewel tones, metallic shimmer, and dancing shoes ready.",
+        palette: ["#7B2D3B", "#C8A055", "#243B4A", "#E6C9A8"],
         startISO: "2027-02-17T19:30:00+05:30",
         startUTC: "20270217T140000Z",
         endUTC: "20270217T180000Z"
@@ -129,7 +143,9 @@ window.WEDDING_CONFIG = {
         tagline: "Two Souls, One Horizon",
         time: "5:30 PM Onwards",
         venue: "Beachfront Mandap",
-        dressCode: "Traditional Elegance",
+        dressCode: "Traditional Indian Elegance",
+        dressNote: "Rich silks, warm ivories, soft blush, crimson, and antique gold.",
+        palette: ["#9A3F4B", "#D9B372", "#F7E7DA", "#E3B8B0"],
         startISO: "2027-02-18T17:30:00+05:30",
         startUTC: "20270218T120000Z",
         endUTC: "20270218T163000Z"
@@ -145,6 +161,8 @@ window.WEDDING_CONFIG = {
         time: "11:00 AM Onwards",
         venue: "The Veranda",
         dressCode: "Whites & Coastal Linen",
+        dressNote: "Crisp whites, warm beige, sunglasses, and relaxed seaside ease.",
+        palette: ["#FFFFFF", "#F4EAD9", "#D7C3A8", "#89A7A7"],
         startISO: "2027-02-19T11:00:00+05:30",
         startUTC: "20270219T053000Z",
         endUTC: "20270219T090000Z"
@@ -152,12 +170,11 @@ window.WEDDING_CONFIG = {
     ]
   },
 
-  // 5. DESTINATION BEACHSIDE DINNER & LOGISTICS (MAP • STAY • TRAVEL • GALLERY)
+  // 5. DESTINATION BANNER & LOGISTICS
   banner: {
-    image: "assets/canva-pro/pro-dinner-canopy.jpg",
-    kicker: "DESTINATION BEACHSIDE DINNER",
+    image: "assets/coastal/beach-dinner.jpg",
     caption: "Good People Make the Best Destination",
-    note: "Where ocean whispers meet candlelight, laughter, and stories that stay long after the waves settle."
+    subTag: "BENAULIM BEACHFRONT · SOUTH GOA"
   },
 
   logistics: {
@@ -196,15 +213,15 @@ window.WEDDING_CONFIG = {
 
     gallery: [
       { image: "assets/coastal/hero-mandap-couple.jpg", caption: "Beachfront Mandap — Where Forever Begins" },
-      { image: "assets/canva-pro/pro-canopy-sunset.jpg", caption: "Jasmine & Crimson Rose Sunset Canopy (Canva Pro)" },
-      { image: "assets/canva-pro/pro-story-umbrella.jpg", caption: "Coastal Lounge & Fringed Beach Umbrella (Canva Pro)" },
-      { image: "assets/canva-pro/pro-scrapbook-panel.jpg", caption: "The Celebrations Scrapbook Memories (Canva Pro)" },
-      { image: "assets/canva-pro/pro-dinner-canopy.jpg", caption: "Candlelit Beachside Sunset Dinner (Canva Pro)" },
-      { image: "assets/coastal/polaroid-bonfire.jpg", caption: "Good Food, Good People — Twilight Bonfire" }
+      { image: "assets/canva-pro/pro-canopy-sunset.jpg", caption: "Jasmine & Rose Sunset Mandap Canopy" },
+      { image: "assets/coastal/polaroid-bonfire.jpg", caption: "Good Food, Good People — Twilight Bonfire" },
+      { image: "assets/coastal/polaroid-coconut.jpg", caption: "Sun, Sea & Celebration" },
+      { image: "assets/coastal/beach-dinner.jpg", caption: "Good People Make the Best Destination" },
+      { image: "assets/canva-pro/pro-scrapbook-panel.jpg", caption: "Celebrations Scrapbook Moments" }
     ]
   },
 
-  // 6. INITIAL WARM WISHES FOR THE LIVE BLESSINGS WALL
+  // 6. INITIAL WARM WISHES
   initialWishes: [
     {
       name: "Aarav & Priya",
@@ -223,9 +240,9 @@ window.WEDDING_CONFIG = {
     }
   ],
 
-  // 7. RSVP & INTERACTIVE FOOTER
+  // 7. RSVP & FOOTER
   rsvp: {
-    polaroidImage: "assets/canva-pro/pro-canopy-sunset.jpg",
+    polaroidImage: "assets/canva-pro/pro-story-umbrella.jpg",
     polaroidCaption: "Grateful for the people who make life beautiful",
     thankYouLine: "THANK YOU FOR BEING A PART OF OUR STORY",
     heading: "PLEASE RSVP",
@@ -236,7 +253,7 @@ window.WEDDING_CONFIG = {
     defaultWhatsAppGreeting: "Warmest congratulations on your wedding!",
 
     calendarTitle: "Sanket & Meera's Wedding — Goa",
-    calendarDescription: "Join us by the sea to celebrate the wedding of Sanket & Meera! Three days of love, music, and coastal magic in South Goa.",
+    calendarDescription: "Join us by the sea to celebrate the wedding of Sanket & Meera! Four days of love, music, and coastal magic in South Goa.",
     calendarStartUTC: "20270216T130000Z",
     calendarEndUTC: "20270219T090000Z"
   },
@@ -247,12 +264,14 @@ window.WEDDING_CONFIG = {
     volume: 0.42
   },
 
-  // 9. CANVA PRO + SHARP EDITORIAL ASSETS
+  // 9. FULL-BLEED BACKDROPS & CANVA PRO LAYERS
   assets: {
     heroMandapCouple: "assets/coastal/hero-mandap-couple.jpg",
     gateCanopyBg: "assets/canva-pro/pro-canopy-sunset.jpg",
-    storyPanel: "assets/canva-pro/pro-story-umbrella.jpg",
+    storyBg: "assets/coastal/story-bg.jpg",
     celebrationsBg: "assets/coastal/celebrations-bg.jpg",
-    rsvpBg: "assets/coastal/rsvp-bg.jpg"
+    rsvpBg: "assets/coastal/rsvp-bg.jpg",
+    vineLeft: "assets/coastal/vine-left.png",
+    vineRight: "assets/coastal/vine-right.png"
   }
 };

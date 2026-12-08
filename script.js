@@ -246,9 +246,30 @@
   if (!prefersReduced) {
     initParticles();
     window.addEventListener("resize", resizeCanvas);
+    let lastSparkTime = 0;
     window.addEventListener("mousemove", (e) => {
       const norm = (e.clientX / window.innerWidth - 0.5) * 2;
       windShift = norm * 0.9;
+      // Subtle golden stardust cursor trail on desktop
+      const now = performance.now();
+      if (window.innerWidth >= 900 && now - lastSparkTime > 48 && particles.length < 95) {
+        lastSparkTime = now;
+        particles.push({
+          isPetal: false,
+          x: e.clientX + (Math.random() - 0.5) * 10,
+          y: e.clientY + (Math.random() - 0.5) * 10,
+          size: 1.6 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: -0.35 - Math.random() * 0.5,
+          gravity: 0.015,
+          rot: 0,
+          vrot: 0,
+          swayPhase: Math.random() * 6,
+          color: "rgba(232,196,128,0.72)",
+          life: 0.72,
+          burst: true
+        });
+      }
     }, { passive: true });
     requestAnimationFrame(animateParticles);
   }
@@ -412,9 +433,25 @@
 
     if (assets?.heroMandapCouple) $("heroPhotoImg").src = assets.heroMandapCouple;
     if (assets?.gateCanopyBg) $("gateCanopyBg").style.backgroundImage = `url('${assets.gateCanopyBg}')`;
-    if (assets?.storyPanel) $("storyPanelImg").src = assets.storyPanel;
+    if (assets?.storyBg) $("storyBg").style.backgroundImage = `url('${assets.storyBg}')`;
     if (assets?.celebrationsBg) $("celebrationsBg").style.backgroundImage = `url('${assets.celebrationsBg}')`;
     if (assets?.rsvpBg) $("rsvpBg").style.backgroundImage = `url('${assets.rsvpBg}')`;
+
+    // Update Gliding Marquee Ribbon dynamically with couple & destination
+    const mq = $("marqueeTrack");
+    if (mq) {
+      const chunk = `<span>${escapeHTML(couple.partnerOne)} &amp; ${escapeHTML(couple.partnerTwo)}</span><i>✦</i><span>${escapeHTML(couple.destinationShort.toUpperCase())}</span><i>✦</i><span>16 – 19 FEBRUARY 2027</span><i>✦</i><span>${escapeHTML(couple.subtitle)}</span><i>✦</i>`;
+      mq.innerHTML = chunk + chunk;
+    }
+
+    // Save the Date Scratch Card content
+    if (config.saveTheDate) {
+      $("scratchKicker").textContent = config.saveTheDate.kicker;
+      $("scratchDay").textContent = config.saveTheDate.dayName;
+      $("scratchDateLarge").textContent = config.saveTheDate.dateLarge;
+      $("scratchLoc").textContent = config.saveTheDate.locationLine;
+      $("scratchNote").textContent = config.saveTheDate.celebrationNote;
+    }
 
     // Story
     $("storyHeading").textContent = story.heading;
@@ -435,14 +472,12 @@
     $("celPrefix").textContent = celebrations.headingPrefix;
     $("celScript").textContent = celebrations.headingScript;
     $("celSubline").textContent = celebrations.subline;
-    if (celebrations.scrapbookImage) $("proScrapbookImg").src = celebrations.scrapbookImage;
-    if (celebrations.scrapbookCaption) $("proScrapbookCaption").textContent = celebrations.scrapbookCaption;
 
     renderDayFilters();
 
     $("polaroidColumn").innerHTML = celebrations.polaroids
       .map((pol, idx) => {
-        const galleryIdx = Math.min(idx + 4, logistics.gallery.length - 1);
+        const galleryIdx = Math.min(idx + 1, logistics.gallery.length - 1);
         return `
         <figure class="polaroid-card tilt-card reveal" style="--tilt:${escapeHTML(pol.tilt || "-2deg")}" data-gallery-idx="${galleryIdx}" tabindex="0" role="button" aria-label="View ${escapeHTML(pol.caption)}">
           <div class="polaroid-img-wrap">
@@ -457,8 +492,11 @@
     $("timelineColumn").innerHTML = celebrations.events
       .map((ev, idx) => {
         const badge = daysUntil(ev.startISO);
+        const swatches = (ev.palette || [])
+          .map((hex) => `<span class="swatch-dot" style="background:${escapeHTML(hex)}" title="${escapeHTML(hex)}"></span>`)
+          .join("");
         return `
-        <article class="event-row reveal" data-day="${escapeHTML(ev.dayKey)}">
+        <article class="event-row reveal ${idx === 0 ? "expanded" : ""}" data-day="${escapeHTML(ev.dayKey)}">
           <div class="event-date">
             <span class="event-day">${escapeHTML(ev.day)}</span>
             <span class="event-month">${escapeHTML(ev.monthYear)}</span>
@@ -478,15 +516,28 @@
               <button type="button" class="event-cal-mini" data-event-cal="${idx}">+ Calendar</button>
             </div>
           </div>
+          <div class="event-drawer">
+            <div class="event-drawer-inner">
+              ${ev.dressNote ? `<p class="dress-note-text">${escapeHTML(ev.dressNote)}</p>` : ""}
+              ${swatches ? `<div class="swatch-row"><span class="swatch-label">Palette</span>${swatches}</div>` : ""}
+            </div>
+          </div>
         </article>`;
       })
       .join("");
 
+    // Click ceremony row to smoothly expand/collapse dress-code colour palette
+    document.querySelectorAll(".event-row").forEach((row) => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        row.classList.toggle("expanded");
+      });
+    });
+
     // Destination Banner
     $("bannerImage").src = banner.image;
     $("bannerCaption").textContent = banner.caption;
-    if (banner.kicker && $("bannerKicker")) $("bannerKicker").textContent = banner.kicker;
-    if (banner.note && $("bannerNote")) $("bannerNote").textContent = banner.note;
+    if (banner.subTag && $("bannerSubTag")) $("bannerSubTag").textContent = banner.subTag;
     $("destinationSignoff").textContent = couple.destinationSignoff;
 
     // RSVP Footer
@@ -601,7 +652,7 @@
   // ==========================================================================
   // 6. SCROLL-DRIVEN DYNAMICS: PROGRESS, TIMELINE RAIL, PARALLAX, FLOATING NAV
   // ==========================================================================
-  const sectionIds = ["cover", "story", "celebrations", "destination", "rsvp"];
+  const sectionIds = ["cover", "story", "savethedate", "celebrations", "destination", "rsvp"];
   let scrollRaf = null;
 
   function updateScrollDynamics() {
@@ -647,16 +698,18 @@
       });
     }
 
-    // 4. Subtle parallax zoom on Canva Pro split art panels
+    // 4. Subtle parallax on Destination sunset dinner banner
     if (!prefersReduced) {
-      document.querySelectorAll(".parallax-subtle").forEach((img) => {
-        const br = img.parentElement.getBoundingClientRect();
+      const bannerEl = $("destinationBanner");
+      const bannerImg = $("bannerImage");
+      if (bannerEl && bannerImg) {
+        const br = bannerEl.getBoundingClientRect();
         if (br.top < vh && br.bottom > 0) {
           const ratio = (vh - br.top) / (vh + br.height);
-          const scale = 1.0 + ratio * 0.055;
-          img.style.transform = `scale(${scale.toFixed(4)})`;
+          const shift = (ratio - 0.5) * 12;
+          bannerImg.style.transform = `translate3d(0, ${shift - 6}%, 0)`;
         }
-      });
+      }
     }
   }
 
@@ -1211,6 +1264,93 @@
     els.forEach((el) => io.observe(el));
   }
 
+  // ==========================================================================
+  // 10. INTERACTIVE GOLD-FOIL "SAVE THE DATE" SCRATCH CARD
+  // ==========================================================================
+  function initScratchCard() {
+    const sc = $("scratchCanvas");
+    const skipBtn = $("revealDateBtn");
+    if (!sc) return;
+    const sctx = sc.getContext("2d");
+    let scratching = false;
+    let revealed = false;
+    let strokes = 0;
+
+    function paintGoldFoil() {
+      const w = sc.width;
+      const h = sc.height;
+      const grad = sctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#d8b474");
+      grad.addColorStop(0.35, "#f0d49c");
+      grad.addColorStop(0.68, "#c2944c");
+      grad.addColorStop(1, "#e5c382");
+      sctx.globalCompositeOperation = "source-over";
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, w, h);
+
+      // Subtle brushed metallic shimmer lines
+      sctx.strokeStyle = "rgba(255, 250, 232, 0.22)";
+      sctx.lineWidth = 1;
+      for (let i = -h; i < w; i += 14) {
+        sctx.beginPath();
+        sctx.moveTo(i, 0);
+        sctx.lineTo(i + h * 0.5, h);
+        sctx.stroke();
+      }
+
+      // Prompt etched onto foil
+      sctx.fillStyle = "rgba(85, 52, 24, 0.78)";
+      sctx.font = "500 15px Montserrat, sans-serif";
+      sctx.textAlign = "center";
+      sctx.fillText("✦  SCRATCH HERE TO REVEAL OUR DATE  ✦", w / 2, h / 2 + 5);
+    }
+
+    function revealAll() {
+      if (revealed) return;
+      revealed = true;
+      sc.classList.add("revealed");
+      if (skipBtn) skipBtn.classList.add("hidden");
+      const rect = sc.getBoundingClientRect();
+      burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 46);
+      showToast("Save the date — 18 February 2027!");
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (revealed) return;
+      const rect = sc.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * sc.width;
+      const y = ((clientY - rect.top) / rect.height) * sc.height;
+      sctx.globalCompositeOperation = "destination-out";
+      sctx.beginPath();
+      sctx.arc(x, y, 28, 0, Math.PI * 2);
+      sctx.fill();
+      strokes++;
+      if (strokes % 10 === 0) {
+        const data = sctx.getImageData(0, 0, sc.width, sc.height).data;
+        let cleared = 0;
+        for (let i = 3; i < data.length; i += 64) {
+          if (data[i] === 0) cleared++;
+        }
+        if (cleared / (data.length / 64) > 0.36) revealAll();
+      }
+    }
+
+    paintGoldFoil();
+
+    sc.addEventListener("pointerdown", (e) => {
+      scratching = true;
+      sc.setPointerCapture(e.pointerId);
+      scratchAt(e.clientX, e.clientY);
+    });
+    sc.addEventListener("pointermove", (e) => {
+      if (scratching) scratchAt(e.clientX, e.clientY);
+    });
+    sc.addEventListener("pointerup", () => { scratching = false; });
+    sc.addEventListener("pointercancel", () => { scratching = false; });
+    if (skipBtn) skipBtn.addEventListener("click", revealAll);
+  }
+
   // Boot
   renderInvitation();
+  initScratchCard();
 })();
