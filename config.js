@@ -162,8 +162,8 @@ window.WEDDING_CONFIG = {
   logistics: {
     venueName: "Rotary Club Hall, Ambernath",
     venueAddress: "Rotary Club Hall, Vadavali, Ambernath, Thane - 421501, Maharashtra",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rotary+Club+Hall+Vadavali+Ambernath+Thane+421501+Maharashtra",
-    mapsEmbedUrl: "https://www.google.com/maps?q=Rotary+Club+Hall,+Vadavali,+Ambernath,+Maharashtra+421501&output=embed",
+    mapsUrl: "https://maps.app.goo.gl/anD5qfn2zKhp1mNN6",
+    mapsEmbedUrl: "https://www.google.com/maps?q=19.2042146,73.1859596+(Rotary+Club+Hall,+Ambernath)&z=17&output=embed",
 
     stay: [
       {
