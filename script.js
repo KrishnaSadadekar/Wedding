@@ -6,8 +6,8 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "coastal_wedding_overrides_v2";
-  const WISHES_KEY = "coastal_wedding_wishes_v1";
+  const STORAGE_KEY = "wedding_overrides_krishna_rashmi_v1";
+  const WISHES_KEY = "wedding_wishes_krishna_rashmi_v1";
   const baseConfig = window.WEDDING_CONFIG;
   if (!baseConfig) return;
 
@@ -629,7 +629,14 @@
   // ==========================================================================
   function startCountdown() {
     clearInterval(countdownInterval);
-    const targetMs = new Date(config.weddingDateISO).getTime();
+    const targetDate = new Date(config.weddingDateISO);
+    const targetMs = targetDate.getTime();
+    const cdKicker = $("countdownKicker");
+    if (cdKicker && !Number.isNaN(targetMs)) {
+      const dateLabel = targetDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+      const timeLabel = targetDate.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
+      cdKicker.textContent = `COUNTING DOWN TO ${dateLabel} · ${timeLabel}`;
+    }
 
     function tick() {
       const diff = Math.max(0, targetMs - Date.now());
@@ -955,7 +962,7 @@
 
     openModal({
       kicker: "MEMORIES & MOOD",
-      title: "Coastal Gallery",
+      title: "Wedding Gallery",
       html: `
         <div class="gallery-stage">
           <img id="galleryMainImg" src="${escapeHTML(items[galleryIndex].image)}" alt="${escapeHTML(items[galleryIndex].caption)}" />
