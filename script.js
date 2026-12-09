@@ -95,6 +95,12 @@
       <circle cx="16.5" cy="20" r="2.2"/>
       <circle cx="16.5" cy="20" r="0.6" fill="currentColor"/>
     </svg>`,
+    haldi: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 16h20a10 10 0 0 1-20 0Z"/>
+      <path d="M11 26h10"/>
+      <path d="M11 16c0-3 2.5-5 5-5s5 2 5 5"/>
+      <path d="M16 6v2M11 8l1.2 1.4M21 8l-1.2 1.4"/>
+    </svg>`,
     sangeet: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 24V9l13-3v15"/>
       <path d="M12 14l13-3"/>
@@ -417,11 +423,12 @@
     document.title = `${couple.partnerOne} & ${couple.partnerTwo} — ${couple.subtitle}`;
 
     // Gate labels
+    const dateRange = couple.dateRangeText || "28 – 29 JANUARY 2027";
     $("gateMonogram").textContent = couple.monogram;
     $("gatePartnerOne").textContent = couple.partnerOne;
     $("gateConnector").textContent = couple.connector;
     $("gatePartnerTwo").textContent = couple.partnerTwo;
-    $("gateMeta").textContent = `16 – 19 FEBRUARY 2027 · ${couple.destinationShort.toUpperCase()}`;
+    $("gateMeta").textContent = `${dateRange} · ${couple.destinationShort.toUpperCase()}`;
 
     // Hero
     $("heroFamilies").textContent = couple.familiesLine;
@@ -440,7 +447,7 @@
     // Update Gliding Marquee Ribbon dynamically with couple & destination
     const mq = $("marqueeTrack");
     if (mq) {
-      const chunk = `<span>${escapeHTML(couple.partnerOne)} &amp; ${escapeHTML(couple.partnerTwo)}</span><i>✦</i><span>${escapeHTML(couple.destinationShort.toUpperCase())}</span><i>✦</i><span>16 – 19 FEBRUARY 2027</span><i>✦</i><span>${escapeHTML(couple.subtitle)}</span><i>✦</i>`;
+      const chunk = `<span>${escapeHTML(couple.partnerOne)} &amp; ${escapeHTML(couple.partnerTwo)}</span><i>✦</i><span>${escapeHTML(couple.destinationShort.toUpperCase())}</span><i>✦</i><span>${escapeHTML(dateRange)}</span><i>✦</i><span>${escapeHTML(couple.subtitle)}</span><i>✦</i>`;
       mq.innerHTML = chunk + chunk;
     }
 
@@ -1312,7 +1319,8 @@
       if (skipBtn) skipBtn.classList.add("hidden");
       const rect = sc.getBoundingClientRect();
       burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 46);
-      showToast("Save the date — 18 February 2027!");
+      const dtText = config.saveTheDate?.dateLarge || "29 January 2027";
+      showToast(`Save the date — ${dtText}!`);
     }
 
     function scratchAt(clientX, clientY) {
